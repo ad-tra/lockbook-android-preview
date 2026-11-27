@@ -149,6 +149,7 @@
           panels[index].querySelector('video')?.pause();
         }
       });
+      syncEditorVideos();
       positionIndicator(true);
       // Indicator and complete new example respond together; no child stagger or delay.
       move(panels[active], 'spatial', 'transform', p => ({ transform: `translateX(${direction * 12 * (1 - p)}px)` }));
@@ -179,26 +180,45 @@
     sync();
   }
 
-  // Native screen recordings stay user-controlled and follow the system theme.
+  // Muted inline demos autoplay only in the active, visible panel.
+  // Camera easing is encoded into the recordings, so it stays in sync with scroll.
   const demoTheme = window.matchMedia('(prefers-color-scheme: dark)');
   const editorVideos = Array.from(document.querySelectorAll('[data-editor-video]'));
+  const visibleVideos = new Set();
+  function syncEditorVideos() {
+    editorVideos.forEach(video => {
+      const playing = visibleVideos.has(video) && !video.closest('[hidden]') &&
+        !document.hidden && !reducedMotion.matches;
+      video.autoplay = playing;
+      if (playing) video.play().catch(() => { /* Keep the poster if autoplay is blocked. */ });
+      else video.pause();
+    });
+  }
   for (const video of editorVideos) {
     const original = video.querySelector('source').getAttribute('src');
+    video.muted = true;
     const update = () => {
       const mode = demoTheme.matches ? 'dark' : 'light';
       video.pause();
-      video.poster = original.replace(/-light\.mp4$/, `-${mode}.jpg`);
-      video.src = original.replace(/-light\.mp4$/, `-${mode}.mp4`);
+      video.poster = original.replace(/-light\.mp4(?=\?|$)/, `-${mode}.jpg`);
+      video.src = original.replace(/-light\.mp4(?=\?|$)/, `-${mode}.mp4`);
       video.load();
+      syncEditorVideos();
     };
     demoTheme.addEventListener('change', update);
     update();
   }
   if (editorVideos.length) {
     const visibility = new IntersectionObserver(entries => {
-      entries.forEach(entry => { if (!entry.isIntersecting) entry.target.pause(); });
-    });
+      entries.forEach(entry => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.2) visibleVideos.add(entry.target);
+        else visibleVideos.delete(entry.target);
+      });
+      syncEditorVideos();
+    }, { threshold: [0, 0.2] });
     editorVideos.forEach(video => visibility.observe(video));
+    document.addEventListener('visibilitychange', syncEditorVideos);
+    reducedMotion.addEventListener('change', syncEditorVideos);
   }
 
   const projectFiles = document.querySelector('[data-project-reveal]');
