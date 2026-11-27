@@ -13,7 +13,6 @@
 
 <html lang="en" data-type="software">
 <head>
-<meta name="robots" content="noindex, nofollow" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
@@ -313,6 +312,7 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
 }
 </script>
 
+<meta name="robots" content="noindex,nofollow" />
 <meta name="page-type" content="software" />
 <meta name="site-kind" content="software" />
 <meta name="theme-color" content="#f5f7fc" />
@@ -349,23 +349,23 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
       <div class="a-hero-visual" data-material-shape="flower">
         <div class="a-phone">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="/lockbook-android-preview/android/editor-dark.png" />
-            <img src="/lockbook-android-preview/android/editor-light.png" width="1080" height="2400" fetchpriority="high" alt="The current Lockbook Android editor showing a Kyoto trip plan with highlighted text, checklists, a budget table, and Markdown alerts" />
+            <source media="(prefers-color-scheme: dark)" srcset="/lockbook-android-preview/android/after-hours/hero-dark.png" />
+            <img src="/lockbook-android-preview/android/after-hours/hero-light.png" width="1344" height="2992" fetchpriority="high" alt="Lockbook on Pixel 8 Pro showing a December dashboard linking magazine plans, a print budget, interviews, and personal notes" />
           </picture>
         </div>
         <!-- Enlarged details repeat the screenshot and are decorative. -->
         <div class="a-hero-detail a-hero-highlight" aria-hidden="true">
-          <mark>Keep one afternoon<br />completely free.</mark>
+          <mark>Get a printed copy into Eli’s<br />hands before Christmas.</mark>
         </div>
         <div class="a-hero-detail a-hero-table" aria-hidden="true">
           <table>
             <thead>
-              <tr><th scope="col">The plan</th><th scope="col">Budget</th></tr>
+              <tr><th scope="col">The first issue</th><th scope="col">Budget</th></tr>
             </thead>
             <tbody>
-              <tr><td>Stay in Gion</td><td>¥18,000</td></tr>
-              <tr><td>Tea ceremony</td><td>¥4,000</td></tr>
-              <tr><td>Train tickets</td><td>¥2,800</td></tr>
+              <tr><td>Print 200 copies</td><td>$900</td></tr>
+              <tr><td>Photos + travel</td><td>$300</td></tr>
+              <tr><td>Proof + setup</td><td>$150</td></tr>
             </tbody>
           </table>
         </div>
@@ -393,7 +393,7 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
       </div>
       <div class="a-editor-tour" data-editor-tour>
         <div class="a-tour-options" role="tablist" aria-label="Markdown features">
-          <button type="button" id="feature-tables" role="tab" aria-selected="false" aria-controls="example-tables" tabindex="-1" data-feature="tables"><span>Tables</span><small>Put the details side by side.</small></button>
+          <button type="button" id="feature-tables" role="tab" aria-selected="false" aria-controls="example-tables" tabindex="-1" data-feature="tables"><span>Tables &amp; math</span><small>Plan it out. Work it out.</small></button>
           <button type="button" id="feature-highlights" role="tab" aria-selected="true" aria-controls="example-highlights" tabindex="0" data-feature="highlights"><span>Highlights</span><small>Find the part worth remembering.</small></button>
           <button type="button" id="feature-callouts" role="tab" aria-selected="false" aria-controls="example-callouts" tabindex="-1" data-feature="callouts"><span>Tips &amp; warnings</span><small>Give important things their space.</small></button>
           <button type="button" id="feature-tasks" role="tab" aria-selected="false" aria-controls="example-tasks" tabindex="-1" data-feature="tasks"><span>Checklists</span><small>Turn the plan into something done.</small></button>
@@ -401,34 +401,34 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
         <div class="a-note-preview">
           <div id="example-tables" class="a-example" role="tabpanel" aria-labelledby="feature-tables" hidden>
             <div class="a-editor-capture">
-              <picture>
-                <source media="(prefers-color-scheme: dark)" srcset="/lockbook-android-preview/android/feature-tables-dark.png" />
-                <img src="/lockbook-android-preview/android/feature-tables-light.png" width="1600" height="1000" loading="lazy" alt="Lockbook Android Markdown editor displaying the Kyoto budget as a table with three rows and right-aligned prices" />
-              </picture>
+              <video controls muted playsinline loop preload="none" width="720" height="1600" poster="/lockbook-android-preview/android/after-hours/tables-light.jpg" data-editor-video data-demo="tables" aria-label="A print budget with a cost table and rendered LaTeX break-even equation in Lockbook on Pixel 8 Pro.">
+                <source src="/lockbook-android-preview/android/after-hours/tables-light.mp4" type="video/mp4" />
+                <a href="/lockbook-android-preview/android/after-hours/tables-light.mp4">Watch the editor demo</a>
+              </video>
             </div>
           </div>
           <div id="example-highlights" class="a-example" role="tabpanel" aria-labelledby="feature-highlights">
             <div class="a-editor-capture">
-              <picture>
-                <source media="(prefers-color-scheme: dark)" srcset="/lockbook-android-preview/android/feature-highlights-dark.png" />
-                <img src="/lockbook-android-preview/android/feature-highlights-light.png" width="1600" height="1000" loading="lazy" alt="Lockbook Android Markdown editor with Keep one afternoon completely free highlighted in the Kyoto note" />
-              </picture>
+              <video controls muted playsinline loop preload="none" width="720" height="1600" poster="/lockbook-android-preview/android/after-hours/highlights-light.jpg" data-editor-video data-demo="highlights" aria-label="A bakery interview with a stock photograph and highlighted quotation in Lockbook on Pixel 8 Pro.">
+                <source src="/lockbook-android-preview/android/after-hours/highlights-light.mp4" type="video/mp4" />
+                <a href="/lockbook-android-preview/android/after-hours/highlights-light.mp4">Watch the editor demo</a>
+              </video>
             </div>
           </div>
           <div id="example-callouts" class="a-example" role="tabpanel" aria-labelledby="feature-callouts" hidden>
             <div class="a-editor-capture">
-              <picture>
-                <source media="(prefers-color-scheme: dark)" srcset="/lockbook-android-preview/android/feature-callouts-dark.png" />
-                <img src="/lockbook-android-preview/android/feature-callouts-light.png" width="1600" height="1000" loading="lazy" alt="Lockbook Android Markdown editor showing a green Tip and an amber Warning in the Kyoto note" />
-              </picture>
+              <video controls muted playsinline loop preload="none" width="720" height="1600" poster="/lockbook-android-preview/android/after-hours/callouts-light.jpg" data-editor-video data-demo="callouts" aria-label="Print preparation notes with a portrait permission warning and a photo proof tip in Lockbook on Pixel 8 Pro.">
+                <source src="/lockbook-android-preview/android/after-hours/callouts-light.mp4" type="video/mp4" />
+                <a href="/lockbook-android-preview/android/after-hours/callouts-light.mp4">Watch the editor demo</a>
+              </video>
             </div>
           </div>
           <div id="example-tasks" class="a-example" role="tabpanel" aria-labelledby="feature-tasks" hidden>
             <div class="a-editor-capture">
-              <picture>
-                <source media="(prefers-color-scheme: dark)" srcset="/lockbook-android-preview/android/feature-tasks-dark.png" />
-                <img src="/lockbook-android-preview/android/feature-tasks-light.png" width="1600" height="1000" loading="lazy" alt="Lockbook Android Markdown editor showing a completed Book the flights task and two unchecked tasks" />
-              </picture>
+              <video controls muted playsinline loop preload="none" width="720" height="1600" poster="/lockbook-android-preview/android/after-hours/tasks-light.jpg" data-editor-video data-demo="tasks" aria-label="Checking a print preparation task in the Lockbook editor on Pixel 8 Pro.">
+                <source src="/lockbook-android-preview/android/after-hours/tasks-light.mp4" type="video/mp4" />
+                <a href="/lockbook-android-preview/android/after-hours/tasks-light.mp4">Watch the editor demo</a>
+              </video>
             </div>
           </div>
         </div>
@@ -438,7 +438,7 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
 
   <section class="a-section a-drawing" aria-labelledby="drawing-title"><div class="a-wrap a-split">
     <div><h2 id="drawing-title">Some ideas<br />need <strong>a sketch.</strong></h2><p>Draw a diagram, map out an idea, or work through a thought by hand. Keep your drawings next to the notes they belong to.</p><p class="a-detail">Drawings are SVGs. They stay sharp when you zoom, and you can take them with you.</p></div>
-    <div class="a-drawing-visual" data-material-shape="slanted"><picture><source media="(prefers-color-scheme: dark)" srcset="/lockbook-android-preview/android/drawing-dark.png" /><img src="/lockbook-android-preview/android/drawing-light.png" width="1600" height="1000" loading="lazy" alt="The current Lockbook Android drawing editor, with a mountain and river sketch drawn using its pen tool" /></picture></div>
+    <div class="a-drawing-visual" data-material-shape="slanted"><picture><source media="(prefers-color-scheme: dark)" srcset="/lockbook-android-preview/android/after-hours/canvas-dark.png" /><img src="/lockbook-android-preview/android/after-hours/canvas-light.png" width="1600" height="2560" loading="lazy" alt="Lockbook drawing editor on a portrait Pixel Tablet showing an After Hours magazine cover made from paths, with its lit window circled in red" /></picture></div>
   </div></section>
 
   <section class="a-section" id="organization" aria-labelledby="organization-title">
@@ -452,27 +452,27 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
           <span class="a-file-label">Your Lockbook</span>
           <ul class="a-folder-list">
             <li>
-              <button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#folder" /></svg><span>Travel</span></button>
+              <button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#folder" /></svg><span>Projects</span></button>
               <ul>
                 <li>
-                  <button type="button" class="a-file-row a-folder-current" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#folder" /></svg><span>Kyoto</span></button>
+                  <button type="button" class="a-file-row a-folder-current" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#folder" /></svg><span>After Hours</span></button>
                   <ul>
-                    <li><button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#document" /></svg><span>kyoto.md</span></button></li>
-                    <li><button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#drawing" /></svg><span>afternoon.svg</span></button></li>
-                    <li><button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#pdf" /></svg><span>train-tickets.pdf</span></button></li>
-                    <li><button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#document" /></svg><span>packing-list.md</span></button></li>
+                    <li><button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#document" /></svg><span>issue-01.md</span></button></li>
+                    <li><button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#drawing" /></svg><span>issue-01-cover.svg</span></button></li>
+                    <li><button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#pdf" /></svg><span>printer-quote.pdf</span></button></li>
+                    <li><button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#document" /></svg><span>print-checklist.md</span></button></li>
                   </ul>
                 </li>
               </ul>
             </li>
-            <li><button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#folder" /></svg><span>Projects</span></button></li>
+            <li><button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#folder" /></svg><span>Work</span></button></li>
             <li><button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#folder" /></svg><span>Personal</span></button></li>
           </ul>
         </div>
         <div class="a-project-files" data-project-reveal>
           <article><span class="a-file-extension" data-material-shape="circle">.md</span><h3>Write the plan</h3><p>Notes and checklists in Markdown.</p></article>
           <article><span class="a-file-extension" data-material-shape="diamond">.svg</span><h3>Sketch an idea</h3><p>Drawings in an open vector format.</p></article>
-          <article><span class="a-file-extension" data-material-shape="fan">.pdf</span><h3>Keep the tickets</h3><p>Preview PDFs and images alongside your notes.</p></article>
+          <article><span class="a-file-extension" data-material-shape="fan">.pdf</span><h3>Keep the reference</h3><p>Preview PDFs and images alongside your notes.</p></article>
         </div>
       </div>
     </div>
@@ -584,6 +584,7 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
       <span>Public domain, under the Unlicense</span>
     </div>
     
+<p class="a-android-credit">Demo photography: <a href="https://www.pexels.com/photo/close-up-of-person-hand-kneading-a-dough-5403020/" target="_blank" rel="noopener noreferrer">ricardo rojas</a> and <a href="https://www.pexels.com/photo/photo-of-a-grey-concrete-building-during-night-time-2475272/" target="_blank" rel="noopener noreferrer">Brett Sayles</a> / Pexels. Notebook people and stories are fictional.</p>
 <p class="a-android-credit">The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">Creative Commons 3.0 Attribution License</a>. Android is a trademark of Google LLC.</p>
 
   </div>

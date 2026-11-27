@@ -144,7 +144,10 @@
         item.setAttribute('aria-selected', String(selected));
         item.tabIndex = selected ? 0 : -1;
         panels[index].hidden = !selected;
-        if (!selected) byElement.get(panels[index])?.forEach(animation => animation.cancel());
+        if (!selected) {
+          byElement.get(panels[index])?.forEach(animation => animation.cancel());
+          panels[index].querySelector('video')?.pause();
+        }
       });
       positionIndicator(true);
       // Indicator and complete new example respond together; no child stagger or delay.
@@ -174,6 +177,28 @@
     }).observe(tour);
     document.fonts.ready.then(sync);
     sync();
+  }
+
+  // Native screen recordings stay user-controlled and follow the system theme.
+  const demoTheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const editorVideos = Array.from(document.querySelectorAll('[data-editor-video]'));
+  for (const video of editorVideos) {
+    const original = video.querySelector('source').getAttribute('src');
+    const update = () => {
+      const mode = demoTheme.matches ? 'dark' : 'light';
+      video.pause();
+      video.poster = original.replace(/-light\.mp4$/, `-${mode}.jpg`);
+      video.src = original.replace(/-light\.mp4$/, `-${mode}.mp4`);
+      video.load();
+    };
+    demoTheme.addEventListener('change', update);
+    update();
+  }
+  if (editorVideos.length) {
+    const visibility = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (!entry.isIntersecting) entry.target.pause(); });
+    });
+    editorVideos.forEach(video => visibility.observe(video));
   }
 
   const projectFiles = document.querySelector('[data-project-reveal]');
