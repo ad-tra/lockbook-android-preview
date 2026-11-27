@@ -63,6 +63,42 @@
   const hero = document.querySelector('.a-hero-visual');
   if (hero) move(hero, 'slowSpatial', 'transform', p => ({ transform: `scale(${0.96 + 0.04 * p})` }));
 
+  const nav = document.querySelector('.a-nav');
+  const heroSection = document.querySelector('.a-hero');
+  if (nav && heroSection) {
+    let lastY = Math.max(0, window.scrollY);
+    let direction = 0;
+    let travel = 0;
+    let scrollFrame = 0;
+    const showNav = () => nav.classList.remove('is-scroll-hidden');
+    const updateNav = () => {
+      scrollFrame = 0;
+      const y = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
+      const delta = y - lastY;
+      lastY = y;
+      if (heroSection.getBoundingClientRect().bottom > nav.offsetHeight || nav.querySelector(':focus-visible')) {
+        showNav();
+        direction = 0;
+        travel = 0;
+        return;
+      }
+      if (Math.abs(delta) < 0.5) return;
+      const nextDirection = Math.sign(delta);
+      travel = nextDirection === direction ? travel + Math.abs(delta) : Math.abs(delta);
+      direction = nextDirection;
+      // Ignore tiny scroll jitter; upward scrolling reveals the navigation sooner.
+      if (direction < 0 && travel >= 8) showNav();
+      if (direction > 0 && travel >= 12) nav.classList.add('is-scroll-hidden');
+    };
+    const queueNavUpdate = () => {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateNav);
+    };
+    window.addEventListener('scroll', queueNavUpdate, { passive: true });
+    window.addEventListener('resize', queueNavUpdate);
+    nav.addEventListener('focusin', showNav);
+    queueNavUpdate();
+  }
+
   const tour = document.querySelector('[data-editor-tour]');
   if (tour) {
     const tabs = Array.from(tour.querySelectorAll('[role="tab"]'));

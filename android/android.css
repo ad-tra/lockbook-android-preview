@@ -48,7 +48,9 @@
 .android-page a{color:var(--a-primary)}
 .android-page p{max-width:56ch}
 .a-wrap{width:min(1200px,calc(100% - 96px));margin-inline:auto}
-.a-nav{position:sticky;top:0;z-index:20;background:var(--a-bg);border-bottom:1px solid color-mix(in srgb,var(--a-outline) 50%,transparent)}
+.a-nav{position:sticky;top:0;z-index:20;transition:transform var(--a-motion-fast-spatial-time) var(--a-motion-fast-spatial);background:var(--a-bg);border-bottom:1px solid color-mix(in srgb,var(--a-outline) 50%,transparent)}
+.a-nav.is-scroll-hidden{transform:translateY(calc(-100% - 1px));pointer-events:none}
+@media(prefers-reduced-motion:reduce){.a-nav{transition:none}}
 @supports ((backdrop-filter:blur(30px)) or (-webkit-backdrop-filter:blur(30px))){
   .a-nav{background:color-mix(in srgb,var(--a-bg) 82%,transparent);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
 }
