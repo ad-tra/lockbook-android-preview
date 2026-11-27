@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+
+
+
+
+
+
+  
+  
+  
+  
+  
+
+<html lang="en" data-type="software">
+<head>
+<meta name="robots" content="noindex, nofollow" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Private notes and drawings for Android — Lockbook</title>
+<meta name="description" content="A notebook that feels at home on Android. Write Markdown, edit tables, highlight ideas, and draw. Works offline with end-to-end encrypted sync." />
+<link rel="canonical" href="https:&#x2F;&#x2F;lockbook.net&#x2F;android&#x2F;" />
+
+<meta property="og:site_name" content="Lockbook" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Private notes and drawings for Android — Lockbook" />
+<meta property="og:description" content="A notebook that feels at home on Android. Write Markdown, edit tables, highlight ideas, and draw. Works offline with end-to-end encrypted sync." />
+<meta property="og:url" content="https:&#x2F;&#x2F;lockbook.net&#x2F;android&#x2F;" />
+<meta property="og:image" content="https://lockbook.net/android/editor-light.png" />
+<meta property="og:image:alt" content="Lockbook for Android with a Markdown trip plan, highlights, checklists, and a budget table" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Private notes and drawings for Android — Lockbook" />
+<meta name="twitter:description" content="A notebook that feels at home on Android. Write Markdown, edit tables, highlight ideas, and draw. Works offline with end-to-end encrypted sync." />
+<meta name="twitter:image" content="https://lockbook.net/android/editor-light.png" />
+<meta name="twitter:image:alt" content="Lockbook for Android with a Markdown trip plan, highlights, checklists, and a budget table" />
+
+<link rel="icon" type="image/svg+xml" href="/lockbook-android-preview/favicon/favicon.svg" />
+<link rel="icon" type="image/png" sizes="96x96" href="/lockbook-android-preview/favicon/favicon-96x96.png" />
+<link rel="shortcut icon" href="/lockbook-android-preview/favicon/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="/lockbook-android-preview/favicon/apple-touch-icon.png" />
+<link rel="manifest" href="/lockbook-android-preview/favicon/site.webmanifest" />
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+    var light = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)');
+    function apply() {
+      var isDark = !dark || dark.matches || !light.matches;
+      root.setAttribute('data-lb-mode', isDark ? 'dark' : 'light');
+    }
+    apply();
+    if (dark) dark.addEventListener('change', apply);
+  })();
+</script>
+
+<style>
+:root {
+  --dim-black:#101010;   --bright-black:#101010;
+  --dim-grey:#1D1D1D;    --bright-grey:#F6F6F6;
+  --dim-red:#DF2040;     --bright-red:#FF6680;
+  --dim-green:#00B371;   --bright-green:#67E4B6;
+  --dim-yellow:#E6AC00;  --bright-yellow:#FFDB70;
+  --dim-blue:#207FDF;    --bright-blue:#66B2FF;
+  --dim-magenta:#7855AA; --bright-magenta:#AC8CD9;
+  --dim-cyan:#00BBCC;    --bright-cyan:#6EECF7;
+  --dim-white:#FFFFFF;   --bright-white:#FFFFFF;
+
+  color-scheme:dark;
+  --bg:#101010; --bg-panel:#1D1D1D; --bg-control:#3F3F3F;
+  --stroke:#565656; --divider:#383838;
+  --fg:#FFFFFF; --fg-2:#B4B4B4; --fg-3:#8E8E8E;
+  --accent:#66B2FF; --danger:#FF6680;
+  --wash-1:rgba(255,255,255,.05); --wash-2:rgba(255,255,255,.10);
+  --on-accent:#FFFFFF;
+  --ink-fill:#FFFFFF; --ink-fill-text:#101010;
+
+  --s-xxs:2px; --s-xs:5px; --s-sm:10px; --s-md:15px; --s-lg:25px; --s-xl:40px;
+  --s-2xl:65px; --s-3xl:105px;
+
+  --r-sm:4px; --r-control:8px; --r-surface:12px;
+
+  --anim:.2s;
+
+  --t-title:34px; --t-heading:22px; --t-body:17px; --t-mono:13px;
+  --lh-ui:1.4; --lh-prose:1.6;
+
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono","Noto Sans Mono",Menlo,monospace;
+
+  --measure:38em;
+  --page:1120px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme:light;
+    --bg:#FFFFFF; --bg-panel:#F6F6F6; --bg-control:#D4D4D4;
+    --stroke:#B1B1B1; --divider:#DADADA;
+    --fg:#101010; --fg-2:#515151; --fg-3:#838383;
+    --accent:#207FDF; --danger:#DF2040;
+    --wash-1:rgba(16,16,16,.05); --wash-2:rgba(16,16,16,.10);
+    --ink-fill:#101010; --ink-fill-text:#FFFFFF;
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column;
+  background:var(--bg); color:var(--fg);
+  font-family:var(--sans); font-size:var(--t-body); line-height:var(--lh-prose);
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+}
+img,svg{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+p{margin:0}
+code,kbd,samp{font-family:var(--mono);font-size:.85em}
+
+.wrap{max-width:var(--page);margin:0 auto;padding:0 var(--s-lg)}
+.measure{max-width:var(--measure)}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-xs);
+  padding:var(--s-xs) var(--s-sm);min-height:34px;
+  border-radius:var(--r-control);border:1px solid transparent;
+  font:inherit;font-size:15px;font-weight:500;line-height:var(--lh-ui);
+  cursor:pointer;white-space:nowrap;text-decoration:none;
+  transition:background-color var(--anim) ease,border-color var(--anim) ease,color var(--anim) ease;
+}
+.btn:hover{text-decoration:none}
+.btn-primary{background:var(--ink-fill);color:var(--ink-fill-text);border-color:var(--ink-fill)}
+.btn-primary:hover{background:color-mix(in srgb,var(--ink-fill) 84%,var(--bg));border-color:color-mix(in srgb,var(--ink-fill) 84%,var(--bg))}
+.btn-primary:active{background:color-mix(in srgb,var(--ink-fill) 76%,var(--bg));border-color:color-mix(in srgb,var(--ink-fill) 76%,var(--bg))}
+.btn-quiet{background:transparent;color:var(--fg);border-color:var(--stroke)}
+.btn-quiet:hover{background:var(--wash-1)}
+.btn-quiet:active{background:var(--wash-2)}
+.btn-lg{min-height:42px;padding:var(--s-sm) var(--s-md);font-size:16px}
+
+.seg{
+  --n:3;position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;
+  padding:3px;border-radius:999px;background:var(--wash-2);
+}
+.seg-4{--n:4}
+.seg-5{--n:5}
+.seg-thumb{
+  position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px) / var(--n));
+  border-radius:999px;background:var(--bg-control);
+  box-shadow:0 1px 2px rgba(0,0,0,.25);
+  transition:transform .28s cubic-bezier(.2,.7,.2,1);
+}
+@media (prefers-color-scheme:light){
+  .seg-thumb{background:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.06)}
+}
+.seg button{
+  position:relative;z-index:1;appearance:none;border:0;background:transparent;cursor:pointer;
+  min-width:104px;height:26px;padding:0 var(--s-md);border-radius:999px;
+  font:inherit;font-size:13px;font-weight:500;line-height:1;color:var(--fg-2);
+  transition:color var(--anim) ease;
+}
+.seg-lg button{min-width:150px;height:34px;padding:0 var(--s-lg);font-size:15px}
+.seg-4.seg-lg button{min-width:110px}
+.seg-5.seg-lg button{min-width:120px}
+.seg button:hover,.seg button[aria-selected="true"]{color:var(--fg)}
+.seg button:focus-visible{outline-offset:-2px}
+@media (max-width:759px){
+  .seg{display:grid;width:100%}
+  .seg button,.seg-lg button,.seg-4.seg-lg button,.seg-5.seg-lg button{min-width:0;padding:0 var(--s-xs)}
+  .seg-5 button{font-size:14px}
+}
+
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 var(--s-sm);
+}
+
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--divider);
+}
+.site-header > .wrap{max-width:none}
+.site-header .bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s-md);height:60px}
+.brand{display:inline-flex;align-items:center;gap:var(--s-xs);color:var(--fg);font-weight:600;font-size:17px;letter-spacing:-.01em}
+.brand:hover{text-decoration:none}
+.brand svg{width:22px;height:22px;color:var(--accent)}
+.site-nav{display:flex;align-items:center;gap:var(--s-xs)}
+.site-nav a.navlink{
+  color:var(--fg-2);font-size:15px;padding:var(--s-xs) var(--s-sm);border-radius:var(--r-control);
+  transition:background-color var(--anim) ease,color var(--anim) ease;
+}
+.site-nav a.navlink:hover{background:var(--wash-1);color:var(--fg);text-decoration:none}
+.nav-desktop{display:none}
+@media (min-width:860px){.nav-desktop{display:flex;align-items:center;gap:var(--s-xxs)}.nav-burger{display:none}}
+.nav-burger{background:transparent;border:0;color:var(--fg);cursor:pointer;padding:var(--s-xs);border-radius:var(--r-control)}
+.nav-burger:hover{background:var(--wash-1)}
+#mobile-nav{display:none;border-top:1px solid var(--divider);padding:var(--s-sm) 0 var(--s-md)}
+#mobile-nav.open{display:block}
+#mobile-nav a{display:block;padding:var(--s-sm) var(--s-xs);color:var(--fg);font-size:16px}
+@media (min-width:860px){#mobile-nav{display:none !important}}
+
+.section{padding:var(--s-3xl) 0;border-top:1px solid var(--divider)}
+.section:first-of-type{border-top:0}
+.section h2{font-size:clamp(24px,3.6vw,var(--t-heading));font-size:clamp(24px,3.6vw,30px)}
+.section .lede{color:var(--fg-2);margin-top:var(--s-md);max-width:var(--measure)}
+
+.split{display:grid;gap:var(--s-xl);align-items:center}
+@media (min-width:900px){
+  .split{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s-2xl)}
+  .split.flip .split-text{order:2}
+  .split.flip .split-visual{order:1}
+}
+
+.ph{
+  position:relative;width:100%;border-radius:var(--r-surface);
+  border:1px dashed var(--stroke);background:var(--bg-panel);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--fg-3);font-family:var(--mono);font-size:12px;line-height:1.6;
+  text-align:center;padding:var(--s-lg);
+}
+.ph[data-ratio="4/3"]{aspect-ratio:4/3}
+.ph[data-ratio="16/10"]{aspect-ratio:16/10}
+.ph[data-ratio="16/9"]{aspect-ratio:16/9}
+.ph b{display:block;color:var(--fg-2);font-weight:500;margin-bottom:var(--s-xs)}
+
+.window{
+  position:relative;margin:0;
+  border:1px solid var(--stroke);border-radius:var(--r-surface);
+  background:var(--bg-panel);overflow:hidden;
+}
+.window-bar{
+  display:flex;align-items:center;gap:var(--s-sm);
+  height:34px;padding:0 var(--s-sm);
+  border-bottom:1px solid var(--divider);background:var(--bg-panel);
+}
+.window-marks{flex:none;color:var(--fg-3);opacity:.65}
+.window-dots{flex:none;margin-left:auto;color:var(--fg-3);opacity:.5}
+.window-label{
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+  color:var(--fg-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.window-body{position:relative;background:var(--bg);}
+.window-body[data-ratio="4/3"]{aspect-ratio:4/3}
+.window-body[data-ratio="16/10"]{aspect-ratio:16/10}
+.window-body canvas{display:block;width:100%;height:100%}
+
+.demo-overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:var(--s-sm);
+  background:var(--bg-panel);color:var(--fg-3);
+  font-family:var(--mono);font-size:12px;text-align:center;padding:var(--s-lg);
+}
+.spinner{
+  width:13px;height:13px;border-radius:50%;
+  border:1.5px solid var(--divider);border-top-color:var(--fg-3);
+  animation:spin .9s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation:none}}
+
+.cards{display:grid;gap:var(--s-md)}
+@media (min-width:760px){.cards.three{grid-template-columns:repeat(3,1fr)}.cards.two{grid-template-columns:repeat(2,1fr)}}
+.card{border:1px solid var(--divider);border-radius:var(--r-surface);padding:var(--s-lg);background:var(--bg)}
+.card h3{font-size:19px;margin-bottom:var(--s-sm)}
+.card p{color:var(--fg-2);font-size:16px}
+
+.site-footer{margin-top:auto;border-top:1px solid var(--divider);padding:var(--s-2xl) 0 var(--s-xl);color:var(--fg-2);font-size:15px}
+.site-footer .cols{display:grid;gap:var(--s-lg);margin-bottom:var(--s-lg)}
+@media (min-width:760px){.site-footer .cols{grid-template-columns:repeat(4,1fr)}}
+.site-footer h4{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-3);font-weight:400;margin-bottom:var(--s-sm)}
+.site-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--s-xs)}
+.site-footer a{color:var(--fg-2)}
+.site-footer a:hover{color:var(--fg)}
+.site-footer .base{display:flex;flex-wrap:wrap;gap:var(--s-sm) var(--s-lg);justify-content:space-between;
+  padding-top:var(--s-md);border-top:1px solid var(--divider);font-family:var(--mono);font-size:12px;color:var(--fg-3)}
+
+.prose{max-width:42em;margin:0 auto;padding:var(--s-2xl) 0}
+.prose h1{font-size:var(--t-title);margin-bottom:var(--s-md)}
+.prose h2{font-size:var(--t-heading);margin:var(--s-xl) 0 var(--s-sm)}
+.prose h3{font-size:19px;margin:var(--s-lg) 0 var(--s-xs)}
+.prose p,.prose ul,.prose ol{margin:0 0 var(--s-md)}
+.prose li{margin-bottom:var(--s-xs)}
+.prose pre{background:var(--bg-panel);padding:var(--s-md);border-radius:var(--r-control);overflow-x:auto}
+
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms !important;animation-duration:.01ms !important}}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"Lockbook",
+  "applicationCategory":"ProductivityApplication",
+  "operatingSystem":"macOS, iOS, Android, Linux, Windows",
+  "description":"Lockbook is an open-source notebook for markdown notes and SVG drawings, encrypted on your device and shared only by invitation.",
+  "url":"https://lockbook.net",
+  "license":"https://github.com/lockbook/lockbook/blob/master/UNLICENSE",
+  "sameAs":[
+    "https://github.com/lockbook/lockbook",
+    "https://apps.apple.com/us/app/lockbook/id1526775001",
+    "https://play.google.com/store/apps/details?id=app.lockbook",
+    "https://flathub.org/apps/net.lockbook.Lockbook",
+    "https://discord.gg/lockbook"
+  ],
+  "offers":[
+    {"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},
+    {"@type":"Offer","name":"Premium","price":"2.99","priceCurrency":"USD"}
+  ]
+}
+</script>
+
+<meta name="page-type" content="software" />
+<meta name="site-kind" content="software" />
+<meta name="theme-color" content="#f5f7fc" />
+<link rel="preload" href="/lockbook-android-preview/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/lockbook-android-preview/android/android.css" />
+
+</head>
+
+<body class="android-page">
+
+
+<header class="a-nav">
+  <div class="a-wrap a-nav-inner">
+    <a class="a-skip" href="#android-main">Skip to content</a>
+    <a class="a-brand" href="https://lockbook.net/" aria-label="Lockbook for Android — home"><img src="/lockbook-android-preview/favicon/favicon.svg" width="30" height="30" alt="" />Lockbook<span class="a-brand-platform">for <img class="a-android-robot" src="/lockbook-android-preview/android/android-robot.svg" width="32" height="19" alt="" /></span></a>
+    <nav aria-label="Android page"><a href="#writing">Features</a><a href="#privacy">Privacy</a><a href="#android-pricing">Pricing</a></nav>
+    <a class="a-button a-nav-download" href="https://play.google.com/store/apps/details?id=app.lockbook" aria-label="Get on Google Play"><span class="a-nav-download-full">Get on Google Play</span><span class="a-nav-download-compact" aria-hidden="true">Get app</span></a>
+  </div>
+</header>
+
+
+
+<main id="android-main">
+  <section class="a-hero" aria-labelledby="android-title" data-enter>
+    <div class="a-wrap a-hero-grid">
+      <div class="a-hero-copy">
+        <h1 id="android-title">Notes that stay yours.</h1>
+        <p class="a-lead">Write, sketch, and keep it all together. A Markdown notebook for Android, with offline access and end-to-end encrypted sync.</p>
+        <div class="a-actions">
+          <a class="a-button" href="https://play.google.com/store/apps/details?id=app.lockbook">Get on Google Play</a>
+          <a class="a-text-link" href="#writing">See the editor</a>
+        </div>
+      </div>
+      <div class="a-hero-visual" data-material-shape="flower">
+        <div class="a-phone">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/lockbook-android-preview/android/editor-dark.png" />
+            <img src="/lockbook-android-preview/android/editor-light.png" width="1080" height="2400" fetchpriority="high" alt="The current Lockbook Android editor showing a Kyoto trip plan with highlighted text, checklists, a budget table, and Markdown alerts" />
+          </picture>
+        </div>
+        <!-- Enlarged details repeat the screenshot and are decorative. -->
+        <div class="a-hero-detail a-hero-highlight" aria-hidden="true">
+          <mark>Keep one afternoon<br />completely free.</mark>
+        </div>
+        <div class="a-hero-detail a-hero-table" aria-hidden="true">
+          <table>
+            <thead>
+              <tr><th scope="col">The plan</th><th scope="col">Budget</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Stay in Gion</td><td>¥18,000</td></tr>
+              <tr><td>Tea ceremony</td><td>¥4,000</td></tr>
+              <tr><td>Train tickets</td><td>¥2,800</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="a-trust" aria-label="Lockbook trust indicators">
+    <div class="a-wrap">
+      <ul class="a-trust-list" role="list">
+        <!-- Server file/metadata count supplied by the team on 2026-11-26. -->
+        <li><div class="a-trust-stat"><svg width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#folder" /></svg><span><strong>196,683 files secured</strong><small>Stored with Lockbook</small></span></div></li>
+        <!-- GitHub showed 448 stars on 2026-11-26; keep a conservative milestone. -->
+        <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/lockbook/lockbook/stargazers"><svg width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#star" /></svg><span><strong>400+ GitHub stars</strong><small>Built in the open</small></span><span class="a-sr"> (opens in a new tab)</span></a></li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/lockbook/lockbook/blob/master/UNLICENSE"><svg width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#code" /></svg><span><strong>Open source</strong><small>Public domain · Unlicense</small></span><span class="a-sr"> (opens in a new tab)</span></a></li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://lockbook.net/docs/values.html#security"><svg width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#lock" /></svg><span><strong>End-to-end encrypted</strong><small>Encrypted before it syncs</small></span><span class="a-sr"> (opens in a new tab)</span></a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <section id="writing" class="a-section a-writing" aria-labelledby="writing-title">
+    <div class="a-wrap">
+      <div class="a-section-head">
+        <div><h2 id="writing-title">Notes with room for <strong>the details.</strong></h2></div>
+      </div>
+      <div class="a-editor-tour" data-editor-tour>
+        <div class="a-tour-options" role="tablist" aria-label="Markdown features">
+          <button type="button" id="feature-tables" role="tab" aria-selected="false" aria-controls="example-tables" tabindex="-1" data-feature="tables"><span>Tables</span><small>Put the details side by side.</small></button>
+          <button type="button" id="feature-highlights" role="tab" aria-selected="true" aria-controls="example-highlights" tabindex="0" data-feature="highlights"><span>Highlights</span><small>Find the part worth remembering.</small></button>
+          <button type="button" id="feature-callouts" role="tab" aria-selected="false" aria-controls="example-callouts" tabindex="-1" data-feature="callouts"><span>Tips &amp; warnings</span><small>Give important things their space.</small></button>
+          <button type="button" id="feature-tasks" role="tab" aria-selected="false" aria-controls="example-tasks" tabindex="-1" data-feature="tasks"><span>Checklists</span><small>Turn the plan into something done.</small></button>
+        </div>
+        <div class="a-note-preview">
+          <div id="example-tables" class="a-example" role="tabpanel" aria-labelledby="feature-tables" hidden>
+            <a class="a-editor-capture" href="/lockbook-android-preview/android/feature-tables-light.png" target="_blank" rel="noopener" aria-label="View tables editor screenshot full size (opens in a new tab)">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="/lockbook-android-preview/android/feature-tables-dark.png" />
+                <img src="/lockbook-android-preview/android/feature-tables-light.png" width="1600" height="1000" loading="lazy" alt="Lockbook Android Markdown editor displaying the Kyoto budget as a table with three rows and right-aligned prices" />
+              </picture>
+              <span class="a-capture-expand" aria-hidden="true">View full size ↗</span>
+            </a>
+          </div>
+          <div id="example-highlights" class="a-example" role="tabpanel" aria-labelledby="feature-highlights">
+            <a class="a-editor-capture" href="/lockbook-android-preview/android/feature-highlights-light.png" target="_blank" rel="noopener" aria-label="View highlights editor screenshot full size (opens in a new tab)">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="/lockbook-android-preview/android/feature-highlights-dark.png" />
+                <img src="/lockbook-android-preview/android/feature-highlights-light.png" width="1600" height="1000" loading="lazy" alt="Lockbook Android Markdown editor with Keep one afternoon completely free highlighted in the Kyoto note" />
+              </picture>
+              <span class="a-capture-expand" aria-hidden="true">View full size ↗</span>
+            </a>
+          </div>
+          <div id="example-callouts" class="a-example" role="tabpanel" aria-labelledby="feature-callouts" hidden>
+            <a class="a-editor-capture" href="/lockbook-android-preview/android/feature-callouts-light.png" target="_blank" rel="noopener" aria-label="View tips and warnings editor screenshot full size (opens in a new tab)">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="/lockbook-android-preview/android/feature-callouts-dark.png" />
+                <img src="/lockbook-android-preview/android/feature-callouts-light.png" width="1600" height="1000" loading="lazy" alt="Lockbook Android Markdown editor showing a green Tip and an amber Warning in the Kyoto note" />
+              </picture>
+              <span class="a-capture-expand" aria-hidden="true">View full size ↗</span>
+            </a>
+          </div>
+          <div id="example-tasks" class="a-example" role="tabpanel" aria-labelledby="feature-tasks" hidden>
+            <a class="a-editor-capture" href="/lockbook-android-preview/android/feature-tasks-light.png" target="_blank" rel="noopener" aria-label="View tasks editor screenshot full size (opens in a new tab)">
+              <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="/lockbook-android-preview/android/feature-tasks-dark.png" />
+                <img src="/lockbook-android-preview/android/feature-tasks-light.png" width="1600" height="1000" loading="lazy" alt="Lockbook Android Markdown editor showing a completed Book the flights task and two unchecked tasks" />
+              </picture>
+              <span class="a-capture-expand" aria-hidden="true">View full size ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="a-section a-drawing" aria-labelledby="drawing-title"><div class="a-wrap a-split">
+    <div><h2 id="drawing-title">Some ideas<br />need <strong>a sketch.</strong></h2><p>Draw a diagram, map out an idea, or work through a thought by hand. Keep your drawings next to the notes they belong to.</p><p class="a-detail">Drawings are SVGs. They stay sharp when you zoom, and you can take them with you.</p></div>
+    <div class="a-drawing-visual" data-material-shape="slanted"><picture><source media="(prefers-color-scheme: dark)" srcset="/lockbook-android-preview/android/drawing-dark.png" /><img src="/lockbook-android-preview/android/drawing-light.png" width="1600" height="1000" loading="lazy" alt="The current Lockbook Android drawing editor, with a mountain and river sketch drawn using its pen tool" /></picture></div>
+  </div></section>
+
+  <section class="a-section" id="organization" aria-labelledby="organization-title">
+    <div class="a-wrap">
+      <div class="a-section-head">
+        <h2 id="organization-title">A home for<br /><strong>the whole project.</strong></h2>
+        <p>Your notes, sketches, images, and PDFs, organized in folders. Search for what you need and pick up where you left off.</p>
+      </div>
+      <div class="a-project">
+        <div class="a-folder-tree" role="group" aria-label="Example notebook folders and files">
+          <span class="a-file-label">Your Lockbook</span>
+          <ul class="a-folder-list">
+            <li>
+              <button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#folder" /></svg><span>Travel</span></button>
+              <ul>
+                <li>
+                  <button type="button" class="a-file-row a-folder-current" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#folder" /></svg><span>Kyoto</span></button>
+                  <ul>
+                    <li><button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#document" /></svg><span>kyoto.md</span></button></li>
+                    <li><button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#drawing" /></svg><span>afternoon.svg</span></button></li>
+                    <li><button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#pdf" /></svg><span>train-tickets.pdf</span></button></li>
+                    <li><button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#document" /></svg><span>packing-list.md</span></button></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li><button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#folder" /></svg><span>Projects</span></button></li>
+            <li><button type="button" class="a-file-row" data-file-preview><svg class="a-file-icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#folder" /></svg><span>Personal</span></button></li>
+          </ul>
+        </div>
+        <div class="a-project-files" data-project-reveal>
+          <article><span class="a-file-extension" data-material-shape="circle">.md</span><h3>Write the plan</h3><p>Notes and checklists in Markdown.</p></article>
+          <article><span class="a-file-extension" data-material-shape="diamond">.svg</span><h3>Sketch an idea</h3><p>Drawings in an open vector format.</p></article>
+          <article><span class="a-file-extension" data-material-shape="fan">.pdf</span><h3>Keep the tickets</h3><p>Preview PDFs and images alongside your notes.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="native-android" class="a-section a-android" aria-labelledby="native-title">
+    <div class="a-wrap a-native-grid">
+      <div class="a-native-copy">
+        <h2 id="native-title">Made for<br /><strong>your Android.</strong></h2>
+        <p>A notebook that feels at home on your phone, with your colors, biometric lock, and notes you can use offline.</p>
+      </div>
+      <ul class="a-native-features" role="list">
+        <li>
+          <span class="a-native-icon"><svg width="28" height="28" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#offline" /></svg></span>
+          <div><h3>Keep working offline</h3><p>Your notes live on your device. Write without a connection, then sync when you’re back online.</p></div>
+        </li>
+        <li>
+          <span class="a-native-icon"><svg width="28" height="28" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#fingerprint" /></svg></span>
+          <div><h3>Unlock with biometrics</h3><p>Protect access with your device’s supported biometric authentication.</p></div>
+        </li>
+        <li>
+          <span class="a-native-icon"><svg width="28" height="28" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#palette" /></svg></span>
+          <div>
+            <h3>Your colors, automatically</h3>
+            <p>Follows system light and dark modes, with dynamic color on supported devices.</p>
+            <div class="a-theme-picker" aria-label="Page color preview">
+              <button type="button" data-palette="blue" data-material-shape="circle" aria-label="Preview blue theme" aria-pressed="true"></button>
+              <button type="button" data-palette="green" data-material-shape="clover4" aria-label="Preview green theme" aria-pressed="false"></button>
+              <button type="button" data-palette="clay" data-material-shape="flower" aria-label="Preview clay theme" aria-pressed="false"></button>
+              <span>Try a little color.</span>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="a-section a-sync" aria-labelledby="sync-title"><div class="a-wrap"><div class="a-section-head"><h2 id="sync-title">Your notebook<br /><strong>on every device.</strong></h2><p>The same notebook on Android, iPhone, iPad, Mac, Windows, and Linux. Your notes sync with end-to-end encryption.</p></div><div class="a-desktop-shot"><img src="/lockbook-android-preview/shots/mac-editor.png" width="1600" height="1107" loading="lazy" alt="Lockbook on desktop with folders and a Markdown note, ready to continue work from your phone" /></div><a class="a-text-link" href="https://lockbook.net/download">Get Lockbook for your other devices</a></div></section>
+
+  <section class="a-section a-privacy" id="privacy" aria-labelledby="privacy-title" data-crypto-section>
+    <div class="a-wrap a-crypto-content">
+      <div class="a-crypto-heading">
+        <h2 id="privacy-title"><span data-crypto-text>A private notebook</span><strong data-crypto-text>we can’t read.</strong></h2>
+        <div><p>Your notes and file names are encrypted on your device. The keys stay with you and the people you invite.</p><a class="a-text-link" href="https://lockbook.net/docs/values.html#security">How the cryptography works</a></div>
+      </div>
+      <div class="a-privacy-points">
+        <article><h3>Share by invitation</h3><p>Invite someone to a file or folder. Only the people you invite can open it.</p></article>
+        <article><h3>Check the source</h3><p>The apps and server are open source.</p><a href="https://github.com/lockbook/lockbook">Read the code</a></article>
+        <article><h3>Take your work with you</h3><p>Export Markdown notes and SVG drawings in ordinary folders.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="a-section a-pricing" id="android-pricing" aria-labelledby="pricing-title"><div class="a-wrap"><div class="a-section-head"><h2 id="pricing-title"><strong>Every feature</strong><br />from your first note.</h2><p>Start free. Upgrade when you need more storage for your notebook.</p></div><div class="a-plans"><article><h3>Free</h3><p class="a-price">$0</p><p>25 MB of encrypted storage</p><ul><li>Every editor feature</li><li>Notes, drawings, and shared folders</li><li>Offline access and encrypted sync</li></ul><a class="a-button" href="https://play.google.com/store/apps/details?id=app.lockbook">Get on Google Play</a></article><article><h3>Premium</h3><p class="a-price">$2.99<span> / month</span></p><p>30 GB of encrypted storage</p><ul><li>Everything in Free</li><li>More room for images and PDFs</li><li>Scoped access</li></ul><a class="a-text-link" href="https://lockbook.net/#pricing">See storage plans</a></article></div></div></section>
+
+  <section class="a-section a-faq" aria-labelledby="faq-title"><div class="a-wrap a-faq-grid"><h2 id="faq-title">A few<br />good questions.</h2><div><article><h3>Can I use Lockbook offline?</h3><p>Yes. Your notes live on your device, so you can read and edit offline. Connect to the internet to sync changes with your other devices.</p></article><article><h3>Do I need to give you my email?</h3><p>No. Choose a username to create your account. Keep a secure copy of your account key; you’ll need it to add another device or recover access.</p></article><article><h3>Can I bring my existing notes?</h3><p>You can import Markdown files and folders, and store other files in Lockbook. Export proprietary note formats as Markdown first.</p></article><article><h3>What’s included in the free version?</h3><p>Every feature, with 25 MB of storage. Premium increases storage to 30 GB. Large files use the free allowance more quickly than text notes.</p></article></div></div></section>
+
+  <section class="a-close" aria-labelledby="close-title"><div class="a-wrap" data-material-shape="clamshell"><div class="a-close-mark" data-material-shape="very-sunny"><img src="/lockbook-android-preview/favicon/favicon.svg" width="44" height="44" alt="" loading="lazy" /></div><h2 id="close-title">Your next note<br /><strong>starts here.</strong></h2><a class="a-button" href="https://play.google.com/store/apps/details?id=app.lockbook">Get on Google Play</a><p>Open source. Available offline. Yours to keep.</p></div></section>
+  <div class="a-download-toast" data-download-toast hidden>
+    <p role="status" aria-live="polite" aria-atomic="true" data-toast-message></p>
+    <a href="https://play.google.com/store/apps/details?id=app.lockbook">Download the app</a>
+    <button type="button" aria-label="Dismiss download message" data-toast-dismiss><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="https://lockbook.net/download">Download</a></li>
+          <li><a href="/lockbook-android-preview/android/">Android app</a></li>
+          <li><a href="https://lockbook.net/#pricing">Pricing</a></li>
+          <li><a href="https://lockbook.net/docs/values.html#security">Security</a></li>
+          <li><a href="https://github.com/lockbook/lockbook/milestones">Roadmap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="https://lockbook.net/blog">Blog</a></li>
+          <li><a href="https://lockbook.net/docs">Docs</a></li>
+          <li><a href="https://lockbook.net/docs/cli.html">CLI</a></li>
+          <li><a href="https://lockbook.net/docs/extending.html#lb-rs">lb-rs</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Open</h4>
+        <ul>
+          <li><a href="https://github.com/lockbook/lockbook">Source</a></li>
+          <li><a href="https://github.com/lockbook/lockbook/blob/master/UNLICENSE">License</a></li>
+          <li><a href="https://github.com/lockbook/lockbook/graphs/contributors">Contributors</a></li>
+          <li><a href="https://discord.gg/lockbook">Discord</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="https://lockbook.net/privacy-policy">Privacy</a></li>
+          <li><a href="https://lockbook.net/tos">Terms</a></li>
+          <li><a href="https://lockbook.net/delete-account">Delete account</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="base">
+      <span>Lockbook — open source since 2020</span>
+      <span>Public domain, under the Unlicense</span>
+    </div>
+    
+<p class="a-android-credit">The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons 3.0 Attribution License</a>. Android is a trademark of Google LLC.</p>
+
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var b = document.getElementById('nav-burger');
+    var m = document.getElementById('mobile-nav');
+    if (!b || !m) return;
+    b.addEventListener('click', function () {
+      var open = m.classList.toggle('open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>
+
+<script src="/lockbook-android-preview/android/android.js" defer></script>
+</body>
+</html>

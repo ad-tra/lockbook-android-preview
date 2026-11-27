@@ -1,0 +1,328 @@
+(() => {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Material 3 Expressive: separate spatial and color/alpha springs (mass = 1).
+  // https://github.com/androidx/androidx/blob/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ExpressiveMotionTokens.kt
+  const tokens = {
+    spatial: { damping: 0.8, stiffness: 380 },
+    fastSpatial: { damping: 0.6, stiffness: 800 },
+    slowSpatial: { damping: 0.8, stiffness: 200 },
+    effects: { damping: 1, stiffness: 1600 },
+    fastEffects: { damping: 1, stiffness: 3800 },
+  };
+  const springs = {};
+  const running = new Set();
+  const byElement = new WeakMap();
+
+  // Sample the spring response for WAAPI and CSS linear(), with no runtime dependency.
+  for (const [name, token] of Object.entries(tokens)) {
+    const omega = Math.sqrt(token.stiffness);
+    const zeta = token.damping;
+    const damped = omega * Math.sqrt(1 - zeta * zeta);
+    const values = [0];
+    let resting = 0;
+    for (let frame = 1; frame <= 240; frame++) {
+      const t = frame / 120;
+      const progress = zeta === 1
+        ? 1 - (1 + omega * t) * Math.exp(-omega * t)
+        : 1 - Math.exp(-zeta * omega * t) *
+          (Math.cos(damped * t) + zeta * omega / damped * Math.sin(damped * t));
+      const velocity = (progress - values[values.length - 1]) * 120;
+      values.push(progress);
+      resting = Math.abs(1 - progress) < 0.001 && Math.abs(velocity) < 0.01 ? resting + 1 : 0;
+      if (resting >= 4) break;
+    }
+    values[values.length - 1] = 1;
+    springs[name] = { values, duration: (values.length - 1) / 120 * 1000 };
+    if (CSS.supports('animation-timing-function', 'linear(0, 1)')) {
+      const key = name.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`);
+      document.body.style.setProperty(`--a-motion-${key}`, `linear(${values.map(n => n.toFixed(5)).join(',')})`);
+      document.body.style.setProperty(`--a-motion-${key}-time`, `${springs[name].duration}ms`);
+    }
+  }
+
+  function move(element, scheme, property, frame, delay = 0) {
+    let animations = byElement.get(element);
+    if (!animations) byElement.set(element, animations = new Map());
+    animations.get(property)?.cancel();
+    if (reducedMotion.matches || !element.animate) return;
+    const spring = springs[scheme];
+    const animation = element.animate(spring.values.map(frame), {
+      duration: spring.duration, delay, easing: 'linear', fill: 'both',
+    });
+    animations.set(property, animation);
+    running.add(animation);
+    animation.finished.then(() => {
+      if (animations.get(property) === animation) {
+        animations.delete(property);
+        animation.cancel(); // Final appearance is already the normal CSS state.
+      }
+    }).catch(() => {}).finally(() => running.delete(animation));
+  }
+
+  // One entrance for the complete product stage. Text and actions remain available.
+  const hero = document.querySelector('.a-hero-visual');
+  if (hero) move(hero, 'slowSpatial', 'transform', p => ({ transform: `scale(${0.96 + 0.04 * p})` }));
+
+  const tour = document.querySelector('[data-editor-tour]');
+  if (tour) {
+    const tabs = Array.from(tour.querySelectorAll('[role="tab"]'));
+    const options = tour.querySelector('.a-tour-options');
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    const indicator = document.createElement('span');
+    indicator.className = 'a-tour-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    options.prepend(indicator);
+    options.classList.add('has-indicator');
+    let active = tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
+    let positioned = false;
+
+    function positionIndicator(animate) {
+      // Capture the current presentation before cancelling a rapid, in-flight switch.
+      const before = indicator.getBoundingClientRect();
+      byElement.get(indicator)?.get('transform')?.cancel();
+      const container = options.getBoundingClientRect();
+      const target = tabs[active].getBoundingClientRect();
+      Object.assign(indicator.style, {
+        left: `${target.left - container.left}px`, top: `${target.top - container.top}px`,
+        width: `${target.width}px`, height: `${target.height}px`,
+      });
+      if (animate && positioned) {
+        const x = before.left - target.left;
+        const y = before.top - target.top;
+        const sx = before.width / target.width;
+        const sy = before.height / target.height;
+        move(indicator, 'fastSpatial', 'transform', p => ({
+          transform: `translate(${x * (1 - p)}px,${y * (1 - p)}px) scale(${sx + (1 - sx) * p},${sy + (1 - sy) * p})`,
+        }));
+      }
+      positioned = true;
+    }
+
+    function select(tab) {
+      const next = tabs.indexOf(tab);
+      if (next === active) return;
+      const direction = next > active ? 1 : -1;
+      active = next;
+      tabs.forEach((item, index) => {
+        const selected = index === active;
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+        panels[index].hidden = !selected;
+        if (!selected) byElement.get(panels[index])?.forEach(animation => animation.cancel());
+      });
+      positionIndicator(true);
+      // Indicator and complete new example respond together; no child stagger or delay.
+      move(panels[active], 'spatial', 'transform', p => ({ transform: `translateX(${direction * 12 * (1 - p)}px)` }));
+      move(panels[active], 'fastEffects', 'opacity', p => ({ opacity: p }));
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', event => {
+        let next;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = tabs.length - 1;
+        if (next === undefined) return;
+        event.preventDefault();
+        select(tabs[next]);
+        tabs[next].focus();
+      });
+    });
+    let lastWidth = 0;
+    const sync = () => positionIndicator(false);
+    new ResizeObserver(entries => {
+      const width = entries[0].contentRect.width;
+      if (width !== lastWidth) { lastWidth = width; sync(); }
+    }).observe(tour);
+    document.fonts.ready.then(sync);
+    sync();
+  }
+
+  const projectFiles = document.querySelector('[data-project-reveal]');
+  if (projectFiles && !reducedMotion.matches) {
+    // One overlapping wave in reading order; the folder list and section stay still.
+    const beats = [
+      { delay: 0, distance: 24 },
+      { delay: 80, distance: 18 },
+      { delay: 140, distance: 12 },
+    ];
+    projectFiles.classList.add('is-awaiting-reveal');
+    const section = projectFiles.closest('section');
+    let pendingFrame = 0;
+    let revealed = false;
+    const stopObserving = () => {
+      window.removeEventListener('scroll', scheduleCheck);
+      window.removeEventListener('resize', scheduleCheck);
+      cancelAnimationFrame(pendingFrame);
+      pendingFrame = 0;
+    };
+    const reveal = () => {
+      revealed = true;
+      stopObserving();
+      projectFiles.classList.remove('is-awaiting-reveal');
+      projectFiles.querySelectorAll('article').forEach((card, index) => {
+        const beat = beats[index];
+        move(card, 'spatial', 'transform', p => ({ transform: `translateY(${beat.distance * (1 - p)}px)` }), beat.delay);
+        move(card, 'effects', 'opacity', p => ({ opacity: p }), beat.delay);
+      });
+    };
+    function checkPosition() {
+      pendingFrame = 0;
+      if (revealed) return;
+      const bounds = section.getBoundingClientRect();
+      // Start only after the section midpoint reaches the viewport midpoint.
+      if (bounds.top + bounds.height / 2 <= window.innerHeight / 2) reveal();
+    }
+    function scheduleCheck() {
+      if (!pendingFrame && !revealed) pendingFrame = requestAnimationFrame(checkPosition);
+    }
+    window.addEventListener('scroll', scheduleCheck, { passive: true });
+    window.addEventListener('resize', scheduleCheck);
+    document.fonts.ready.then(scheduleCheck);
+    scheduleCheck();
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) {
+        revealed = true;
+        stopObserving();
+        projectFiles.classList.remove('is-awaiting-reveal');
+      }
+    });
+  }
+
+  const cryptoSection = document.querySelector('[data-crypto-section]');
+  if (cryptoSection) {
+    const texts = Array.from(cryptoSection.querySelectorAll('[data-crypto-text]'), element => {
+      const text = element.textContent;
+      const original = document.createElement('span');
+      original.className = 'a-crypto-original';
+      original.textContent = text;
+      const visual = document.createElement('span');
+      visual.className = 'a-crypto-scrambled';
+      visual.setAttribute('aria-hidden', 'true');
+      element.replaceChildren(original, visual);
+      return { text, visual };
+    });
+    const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789+/';
+    const noise = (text, progress) => Array.from(text, (character, index) => {
+      if (/\s/.test(character) || index / text.length < progress) return character;
+      return alphabet[Math.floor(Math.random() * alphabet.length)];
+    }).join('');
+    let cryptoFrame = 0;
+    let started = false;
+    let complete = false;
+    let observer;
+    const finishScramble = () => {
+      cancelAnimationFrame(cryptoFrame);
+      cryptoFrame = 0;
+      complete = true;
+      cryptoSection.classList.remove('is-scrambling');
+      cryptoSection.dataset.cryptoState = 'complete';
+      texts.forEach(({ visual }) => { visual.textContent = ''; });
+      observer?.disconnect();
+    };
+    const startScramble = () => {
+      if (started || complete || reducedMotion.matches) return;
+      started = true;
+      texts.forEach(({ text, visual }) => { visual.textContent = noise(text, 0); });
+      cryptoSection.classList.add('is-scrambling');
+      cryptoSection.dataset.cryptoState = 'animating';
+      const start = performance.now();
+      let lastGlyphFrame = -Infinity;
+      const tick = now => {
+        const elapsed = now - start;
+        // One short burst, then a left-to-right settle. Original text reserves
+        // the layout and remains available to assistive technology throughout.
+        const progress = Math.min(1, Math.max(0, (elapsed - 300) / 1700));
+        if (now - lastGlyphFrame >= 60) {
+          texts.forEach(({ text, visual }) => { visual.textContent = noise(text, progress); });
+          lastGlyphFrame = now;
+        }
+        if (elapsed < 2000) cryptoFrame = requestAnimationFrame(tick);
+        else finishScramble();
+      };
+      cryptoFrame = requestAnimationFrame(tick);
+    };
+    if ('IntersectionObserver' in window && !reducedMotion.matches) {
+      observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) startScramble();
+          else if (started && !complete) finishScramble();
+        });
+      }, { threshold: 0.25, rootMargin: '0px 0px -64px 0px' });
+      observer.observe(cryptoSection.querySelector('.a-crypto-content'));
+    }
+    cryptoSection.addEventListener('focusin', finishScramble);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (started && !complete) finishScramble();
+      }
+    });
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) finishScramble();
+    });
+  }
+
+  const downloadToast = document.querySelector('[data-download-toast]');
+  if (downloadToast) {
+    const message = downloadToast.querySelector('[data-toast-message]');
+    let dismissTimer;
+    let toastTrigger;
+    const pauseDismiss = () => clearTimeout(dismissTimer);
+    const dismissToast = () => {
+      pauseDismiss();
+      const restoreFocus = downloadToast.contains(document.activeElement);
+      downloadToast.hidden = true;
+      message.textContent = '';
+      byElement.get(downloadToast)?.forEach(animation => animation.cancel());
+      if (restoreFocus) toastTrigger?.focus({ preventScroll: true });
+    };
+    const scheduleDismiss = () => {
+      pauseDismiss();
+      if (!downloadToast.matches(':hover, :focus-within')) dismissTimer = setTimeout(dismissToast, 10000);
+    };
+    document.querySelectorAll('[data-file-preview]').forEach(row => {
+      row.addEventListener('click', () => {
+        toastTrigger = row;
+        const wasHidden = downloadToast.hidden;
+        downloadToast.hidden = false;
+        message.textContent = "You're one step away from your own file tree.";
+        if (wasHidden) {
+          move(downloadToast, 'fastSpatial', 'transform', p => ({ transform: `translateY(${16 * (1 - p)}px)` }));
+          move(downloadToast, 'effects', 'opacity', p => ({ opacity: p }));
+        }
+        scheduleDismiss();
+      });
+    });
+    downloadToast.querySelector('[data-toast-dismiss]').addEventListener('click', dismissToast);
+    downloadToast.addEventListener('pointerenter', pauseDismiss);
+    downloadToast.addEventListener('pointerleave', scheduleDismiss);
+    downloadToast.addEventListener('focusin', pauseDismiss);
+    downloadToast.addEventListener('focusout', () => requestAnimationFrame(scheduleDismiss));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !downloadToast.hidden) dismissToast();
+    });
+  }
+
+  document.querySelectorAll('.a-editor-capture').forEach(link => {
+    link.addEventListener('click', () => {
+      link.href = link.querySelector('img').currentSrc;
+    });
+  });
+
+  document.querySelectorAll('button[data-palette]').forEach(button => {
+    button.addEventListener('click', () => {
+      document.body.dataset.palette = button.dataset.palette;
+      document.querySelectorAll('button[data-palette]').forEach(item => {
+        item.setAttribute('aria-pressed', String(item === button));
+      });
+      document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.body).getPropertyValue('--a-bg').trim();
+    });
+  });
+
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) running.forEach(animation => animation.cancel());
+  });
+})();
