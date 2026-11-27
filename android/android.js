@@ -306,10 +306,19 @@
     });
   }
 
-  document.querySelectorAll('.a-editor-capture').forEach(link => {
-    link.addEventListener('click', () => {
-      link.href = link.querySelector('img').currentSrc;
-    });
+  // Keep local navigation and lockbook.net in this tab; external destinations open separately.
+  document.querySelectorAll('a[href]').forEach(link => {
+    const url = new URL(link.getAttribute('href'), document.baseURI);
+    if (!['http:', 'https:'].includes(url.protocol)) return;
+    const internal = url.origin === window.location.origin ||
+      ['lockbook.net', 'www.lockbook.net'].includes(url.hostname);
+    if (internal) {
+      link.removeAttribute('target');
+      link.removeAttribute('rel');
+    } else {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
   });
 
   document.querySelectorAll('button[data-palette]').forEach(button => {

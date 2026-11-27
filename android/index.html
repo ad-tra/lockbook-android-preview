@@ -329,7 +329,7 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
     <a class="a-skip" href="#android-main">Skip to content</a>
     <a class="a-brand" href="https://lockbook.net/" aria-label="Lockbook for Android — home"><img src="/lockbook-android-preview/favicon/favicon.svg" width="30" height="30" alt="" />Lockbook<span class="a-brand-platform">for <img class="a-android-robot" src="/lockbook-android-preview/android/android-robot-v2.svg" width="32" height="19" alt="" /></span></a>
     <nav aria-label="Android page"><a href="#writing">Features</a><a href="#privacy">Privacy</a><a href="#android-pricing">Pricing</a></nav>
-    <a class="a-button a-nav-download" href="https://play.google.com/store/apps/details?id=app.lockbook" aria-label="Get on Google Play"><span class="a-nav-download-full">Get on Google Play</span><span class="a-nav-download-compact" aria-hidden="true">Get app</span></a>
+    <a class="a-button a-nav-download" href="https://play.google.com/store/apps/details?id=app.lockbook" aria-label="Get on Google Play" target="_blank" rel="noopener noreferrer"><span class="a-nav-download-full">Get on Google Play</span><span class="a-nav-download-compact" aria-hidden="true">Get app</span></a>
   </div>
 </header>
 
@@ -342,8 +342,8 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
         <h1 id="android-title">Notes that stay yours.</h1>
         <p class="a-lead">Write, sketch, and keep it all together. A Markdown notebook for Android, with offline access and end-to-end encrypted sync.</p>
         <div class="a-actions">
-          <a class="a-button" href="https://play.google.com/store/apps/details?id=app.lockbook">Get on Google Play</a>
-          <a class="a-text-link" href="#writing">See the editor</a>
+          <a class="a-button" href="https://play.google.com/store/apps/details?id=app.lockbook" target="_blank" rel="noopener noreferrer">Get on Google Play</a>
+          <a class="a-text-link" href="https://github.com/lockbook/lockbook/releases" target="_blank" rel="noopener noreferrer">Download APK</a>
         </div>
       </div>
       <div class="a-hero-visual" data-material-shape="flower">
@@ -381,7 +381,7 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
         <!-- GitHub showed 448 stars on 2026-11-26; keep a conservative milestone. -->
         <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/lockbook/lockbook/stargazers"><svg width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#star" /></svg><span><strong>400+ GitHub stars</strong><small>Built in the open</small></span><span class="a-sr"> (opens in a new tab)</span></a></li>
         <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/lockbook/lockbook/blob/master/UNLICENSE"><svg width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#code" /></svg><span><strong>Open source</strong><small>Public domain · Unlicense</small></span><span class="a-sr"> (opens in a new tab)</span></a></li>
-        <li><a target="_blank" rel="noopener noreferrer" href="https://lockbook.net/docs/values.html#security"><svg width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#lock" /></svg><span><strong>End-to-end encrypted</strong><small>Encrypted before it syncs</small></span><span class="a-sr"> (opens in a new tab)</span></a></li>
+        <li><a href="https://lockbook.net/docs/values.html#security"><svg width="24" height="24" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#lock" /></svg><span><strong>End-to-end encrypted</strong><small>Encrypted before it syncs</small></span></a></li>
       </ul>
     </div>
   </aside>
@@ -400,40 +400,36 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
         </div>
         <div class="a-note-preview">
           <div id="example-tables" class="a-example" role="tabpanel" aria-labelledby="feature-tables" hidden>
-            <a class="a-editor-capture" href="/lockbook-android-preview/android/feature-tables-light.png" target="_blank" rel="noopener" aria-label="View tables editor screenshot full size (opens in a new tab)">
+            <div class="a-editor-capture">
               <picture>
                 <source media="(prefers-color-scheme: dark)" srcset="/lockbook-android-preview/android/feature-tables-dark.png" />
                 <img src="/lockbook-android-preview/android/feature-tables-light.png" width="1600" height="1000" loading="lazy" alt="Lockbook Android Markdown editor displaying the Kyoto budget as a table with three rows and right-aligned prices" />
               </picture>
-              <span class="a-capture-expand" aria-hidden="true">View full size ↗</span>
-            </a>
+            </div>
           </div>
           <div id="example-highlights" class="a-example" role="tabpanel" aria-labelledby="feature-highlights">
-            <a class="a-editor-capture" href="/lockbook-android-preview/android/feature-highlights-light.png" target="_blank" rel="noopener" aria-label="View highlights editor screenshot full size (opens in a new tab)">
+            <div class="a-editor-capture">
               <picture>
                 <source media="(prefers-color-scheme: dark)" srcset="/lockbook-android-preview/android/feature-highlights-dark.png" />
                 <img src="/lockbook-android-preview/android/feature-highlights-light.png" width="1600" height="1000" loading="lazy" alt="Lockbook Android Markdown editor with Keep one afternoon completely free highlighted in the Kyoto note" />
               </picture>
-              <span class="a-capture-expand" aria-hidden="true">View full size ↗</span>
-            </a>
+            </div>
           </div>
           <div id="example-callouts" class="a-example" role="tabpanel" aria-labelledby="feature-callouts" hidden>
-            <a class="a-editor-capture" href="/lockbook-android-preview/android/feature-callouts-light.png" target="_blank" rel="noopener" aria-label="View tips and warnings editor screenshot full size (opens in a new tab)">
+            <div class="a-editor-capture">
               <picture>
                 <source media="(prefers-color-scheme: dark)" srcset="/lockbook-android-preview/android/feature-callouts-dark.png" />
                 <img src="/lockbook-android-preview/android/feature-callouts-light.png" width="1600" height="1000" loading="lazy" alt="Lockbook Android Markdown editor showing a green Tip and an amber Warning in the Kyoto note" />
               </picture>
-              <span class="a-capture-expand" aria-hidden="true">View full size ↗</span>
-            </a>
+            </div>
           </div>
           <div id="example-tasks" class="a-example" role="tabpanel" aria-labelledby="feature-tasks" hidden>
-            <a class="a-editor-capture" href="/lockbook-android-preview/android/feature-tasks-light.png" target="_blank" rel="noopener" aria-label="View tasks editor screenshot full size (opens in a new tab)">
+            <div class="a-editor-capture">
               <picture>
                 <source media="(prefers-color-scheme: dark)" srcset="/lockbook-android-preview/android/feature-tasks-dark.png" />
                 <img src="/lockbook-android-preview/android/feature-tasks-light.png" width="1600" height="1000" loading="lazy" alt="Lockbook Android Markdown editor showing a completed Book the flights task and two unchecked tasks" />
               </picture>
-              <span class="a-capture-expand" aria-hidden="true">View full size ↗</span>
-            </a>
+            </div>
           </div>
         </div>
       </div>
@@ -524,20 +520,20 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
       </div>
       <div class="a-privacy-points">
         <article><h3>Share by invitation</h3><p>Invite someone to a file or folder. Only the people you invite can open it.</p></article>
-        <article><h3>Check the source</h3><p>The apps and server are open source.</p><a href="https://github.com/lockbook/lockbook">Read the code</a></article>
+        <article><h3>Check the source</h3><p>The apps and server are open source.</p><a href="https://github.com/lockbook/lockbook" target="_blank" rel="noopener noreferrer">Read the code</a></article>
         <article><h3>Take your work with you</h3><p>Export Markdown notes and SVG drawings in ordinary folders.</p></article>
       </div>
     </div>
   </section>
 
-  <section class="a-section a-pricing" id="android-pricing" aria-labelledby="pricing-title"><div class="a-wrap"><div class="a-section-head"><h2 id="pricing-title"><strong>Every feature</strong><br />from your first note.</h2><p>Start free. Upgrade when you need more storage for your notebook.</p></div><div class="a-plans"><article><h3>Free</h3><p class="a-price">$0</p><p>25 MB of encrypted storage</p><ul><li>Every editor feature</li><li>Notes, drawings, and shared folders</li><li>Offline access and encrypted sync</li></ul><a class="a-button" href="https://play.google.com/store/apps/details?id=app.lockbook">Get on Google Play</a></article><article><h3>Premium</h3><p class="a-price">$2.99<span> / month</span></p><p>30 GB of encrypted storage</p><ul><li>Everything in Free</li><li>More room for images and PDFs</li><li>Scoped access</li></ul><a class="a-text-link" href="https://lockbook.net/#pricing">See storage plans</a></article></div></div></section>
+  <section class="a-section a-pricing" id="android-pricing" aria-labelledby="pricing-title"><div class="a-wrap"><div class="a-section-head"><h2 id="pricing-title"><strong>Every feature</strong><br />from your first note.</h2><p>Start free. Upgrade when you need more storage for your notebook.</p></div><div class="a-plans"><article><h3>Free</h3><p class="a-price">$0</p><p>25 MB of encrypted storage</p><ul><li>Every editor feature</li><li>Notes, drawings, and shared folders</li><li>Offline access and encrypted sync</li></ul><a class="a-button" href="https://play.google.com/store/apps/details?id=app.lockbook" target="_blank" rel="noopener noreferrer">Get on Google Play</a></article><article><h3>Premium</h3><p class="a-price">$2.99<span> / month</span></p><p>30 GB of encrypted storage</p><ul><li>Everything in Free</li><li>More room for images and PDFs</li><li>Scoped access</li></ul><a class="a-text-link" href="https://lockbook.net/#pricing">See storage plans</a></article></div></div></section>
 
   <section class="a-section a-faq" aria-labelledby="faq-title"><div class="a-wrap a-faq-grid"><h2 id="faq-title">A few<br />good questions.</h2><div><article><h3>Can I use Lockbook offline?</h3><p>Yes. Your notes live on your device, so you can read and edit offline. Connect to the internet to sync changes with your other devices.</p></article><article><h3>Do I need to give you my email?</h3><p>No. Choose a username to create your account. Keep a secure copy of your account key; you’ll need it to add another device or recover access.</p></article><article><h3>Can I bring my existing notes?</h3><p>You can import Markdown files and folders, and store other files in Lockbook. Export proprietary note formats as Markdown first.</p></article><article><h3>What’s included in the free version?</h3><p>Every feature, with 25 MB of storage. Premium increases storage to 30 GB. Large files use the free allowance more quickly than text notes.</p></article></div></div></section>
 
-  <section class="a-close" aria-labelledby="close-title"><div class="a-wrap" data-material-shape="clamshell"><div class="a-close-mark" data-material-shape="very-sunny"><img src="/lockbook-android-preview/favicon/favicon.svg" width="44" height="44" alt="" loading="lazy" /></div><h2 id="close-title">Your next note<br /><strong>starts here.</strong></h2><a class="a-button" href="https://play.google.com/store/apps/details?id=app.lockbook">Get on Google Play</a><p>Open source. Available offline. Yours to keep.</p></div></section>
+  <section class="a-close" aria-labelledby="close-title"><div class="a-wrap" data-material-shape="clamshell"><div class="a-close-mark" data-material-shape="very-sunny"><img src="/lockbook-android-preview/favicon/favicon.svg" width="44" height="44" alt="" loading="lazy" /></div><h2 id="close-title">Your next note<br /><strong>starts here.</strong></h2><a class="a-button" href="https://play.google.com/store/apps/details?id=app.lockbook" target="_blank" rel="noopener noreferrer">Get on Google Play</a><p>Open source. Available offline. Yours to keep.</p></div></section>
   <div class="a-download-toast" data-download-toast hidden>
     <p role="status" aria-live="polite" aria-atomic="true" data-toast-message></p>
-    <a href="https://play.google.com/store/apps/details?id=app.lockbook">Download the app</a>
+    <a href="https://play.google.com/store/apps/details?id=app.lockbook" target="_blank" rel="noopener noreferrer">Download the app</a>
     <button type="button" aria-label="Dismiss download message" data-toast-dismiss><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg></button>
   </div>
 </main>
@@ -588,7 +584,7 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
       <span>Public domain, under the Unlicense</span>
     </div>
     
-<p class="a-android-credit">The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons 3.0 Attribution License</a>. Android is a trademark of Google LLC.</p>
+<p class="a-android-credit">The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">Creative Commons 3.0 Attribution License</a>. Android is a trademark of Google LLC.</p>
 
   </div>
 </footer>
