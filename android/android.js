@@ -136,7 +136,15 @@
 
     function select(tab) {
       const next = tabs.indexOf(tab);
-      if (next === active) return;
+      const video = panels[next].querySelector('video');
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+      }
+      if (next === active) {
+        syncEditorVideos();
+        return;
+      }
       const direction = next > active ? 1 : -1;
       active = next;
       tabs.forEach((item, index) => {
