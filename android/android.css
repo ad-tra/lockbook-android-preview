@@ -99,6 +99,7 @@
 
 .android-page table{border-collapse:collapse;width:100%;color:var(--a-ink)}.android-page tbody tr{border-top:1px solid var(--a-outline)}
 .a-section{padding:112px 0;scroll-margin-top:24px}.a-section-head{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:48px}.a-section-head>p{color:var(--a-muted);font-size:var(--a-body-large);line-height:var(--a-body-large-line)}
+.a-writing-subheader{margin:16px 0 0;color:var(--a-muted);font-size:var(--a-title-large);line-height:var(--a-title-large-line);font-weight:var(--a-weight-regular)}
 .a-writing{background:var(--a-surface);border-radius:40px 40px 0 0}
 .a-editor-tour{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:stretch}
 .a-tour-options{display:flex;flex-direction:column;gap:8px;position:relative;isolation:isolate}.a-tour-options button{position:relative;border:0;border-radius:20px;background:transparent;color:var(--a-ink);text-align:left;padding:18px 24px;font:inherit;cursor:pointer;min-height:88px;transition:background-color var(--a-motion-fast-effects-time) var(--a-motion-fast-effects),font-weight var(--a-motion-fast-effects-time) var(--a-motion-fast-effects)}
