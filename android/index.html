@@ -363,7 +363,7 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
 <meta name="application-name" content="Lockbook" />
 <meta property="og:image:type" content="image/jpeg" />
 <link rel="preload" href="/lockbook-android-preview/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/lockbook-android-preview/android/android.css?v=tools-devices-8" />
+<link rel="stylesheet" href="/lockbook-android-preview/android/android.css?v=laptop-only-9" />
 
 </head>
 
@@ -564,12 +564,10 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
         <h2 id="sync-title">One notebook.<br /><strong>Every screen.</strong></h2>
         <p>Write on your phone, sketch on a tablet, and spread out on desktop. Your notes and files sync between native apps with end-to-end encryption.</p>
       </div>
-      <div class="a-device-stage" role="group" aria-label="Lockbook on phone, tablet, and laptop">
+      <div class="a-device-stage" role="group" aria-label="Lockbook on a laptop">
         <div class="a-device a-device-laptop">
-          <div class="a-device-screen"><picture><source type="image/webp" srcset="/lockbook-android-preview/android/responsive/desktop-640.webp 640w, /lockbook-android-preview/android/responsive/desktop-1280.webp 1280w, /lockbook-android-preview/android/responsive/desktop-1600.webp 1600w" sizes="(max-width: 600px) calc(100vw - 56px), (max-width: 1100px) 64vw, 800px" /><img src="/lockbook-android-preview/shots/mac-editor.png" width="1600" height="1107" loading="lazy" decoding="async" alt="Lockbook on a laptop with a Markdown editor and file tree" /></picture></div>
+          <div class="a-device-screen"><picture><source type="image/webp" srcset="/lockbook-android-preview/android/responsive/desktop-640.webp 640w, /lockbook-android-preview/android/responsive/desktop-1280.webp 1280w, /lockbook-android-preview/android/responsive/desktop-1600.webp 1600w" sizes="(max-width: 600px) calc((100vw - 40px) * .96), (max-width: 1100px) calc((100vw - 64px) * .9), min(1000px, calc((100vw - 96px) * .9))" /><img src="/lockbook-android-preview/shots/mac-editor.png" width="1600" height="1107" loading="lazy" decoding="async" alt="Lockbook on a laptop with a Markdown editor and file tree" /></picture></div>
         </div>
-        <div class="a-device a-device-tablet"><div class="a-device-screen"><picture><source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/lockbook-android-preview/android/responsive/canvas-dark-400.webp 400w, /lockbook-android-preview/android/responsive/canvas-dark-800.webp 800w" sizes="(max-width: 600px) 40vw, 280px" /><source type="image/webp" srcset="/lockbook-android-preview/android/responsive/canvas-light-400.webp 400w, /lockbook-android-preview/android/responsive/canvas-light-800.webp 800w" sizes="(max-width: 600px) 40vw, 280px" /><img src="/lockbook-android-preview/android/after-hours/canvas-light.png" width="1600" height="2560" loading="lazy" decoding="async" alt="Lockbook’s SVG drawing canvas on a portrait tablet" /></picture></div></div>
-        <div class="a-device a-device-mobile"><div class="a-device-screen"><picture><source media="(prefers-color-scheme: dark)" type="image/webp" srcset="/lockbook-android-preview/android/responsive/formatting-dark-320.webp 320w, /lockbook-android-preview/android/responsive/formatting-dark-640.webp 640w" sizes="(max-width: 600px) 32vw, 180px" /><source type="image/webp" srcset="/lockbook-android-preview/android/responsive/formatting-light-320.webp 320w, /lockbook-android-preview/android/responsive/formatting-light-640.webp 640w" sizes="(max-width: 600px) 32vw, 180px" /><img src="/lockbook-android-preview/android/after-hours/highlights-light.png" width="1344" height="2992" loading="lazy" decoding="async" alt="Lockbook’s native Markdown editor on an Android phone" /></picture></div></div>
       </div>
       <div class="a-device-footer">
         <ul class="a-platforms" aria-label="Available platforms" role="list">
