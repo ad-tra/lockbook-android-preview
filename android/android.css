@@ -253,3 +253,9 @@
 .android-page .a-android-credit{max-width:none;margin-top:24px;font-size:12px;line-height:20px;color:var(--a-muted)}
 @media(max-width:600px){.a-brand .a-android-robot{width:28px}}
 @media(max-width:400px){.a-nav-download-full{display:none}.a-nav-download-compact{display:inline}.a-nav-inner{gap:8px}}
+
+/* The answer stays in normal flow; JS measures its natural height for both directions. */
+.a-faq-answer{overflow:hidden;display:flow-root}
+.a-faq-answer-inner{padding-top:12px}
+.a-faq .a-faq-answer p{margin:0}
+.a-faq-item[data-expanded="false"] .a-faq-toggle svg{transform:rotate(0)}

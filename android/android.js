@@ -99,6 +99,77 @@
     queueNavUpdate();
   }
 
+  // Enhance native disclosures: keep `open` until the closing animation finishes.
+  // Interruptions start from the current presentation, including rapid reversals.
+  document.querySelectorAll('.a-faq-item').forEach(item => {
+    const summary = item.querySelector('summary');
+    const answer = item.querySelector('.a-faq-answer');
+    const inner = item.querySelector('.a-faq-answer-inner');
+    if (!summary || !answer || !inner || !answer.animate) return;
+    let expanded = item.open;
+    let animation = null;
+    summary.setAttribute('aria-controls', answer.id);
+
+    const syncState = () => {
+      item.dataset.expanded = String(expanded);
+      summary.setAttribute('aria-expanded', String(expanded));
+      answer.inert = !expanded;
+    };
+    const settle = current => {
+      if (animation !== current) return;
+      animation = null;
+      item.open = expanded;
+      running.delete(current);
+      current.cancel();
+    };
+    syncState();
+
+    summary.addEventListener('click', event => {
+      event.preventDefault();
+      const height = item.open ? answer.getBoundingClientRect().height : 0;
+      const style = getComputedStyle(answer);
+      const opacity = item.open ? Number(style.opacity) : 0;
+      const translate = !item.open ? -6 : style.transform === 'none'
+        ? 0 : new DOMMatrixReadOnly(style.transform).m42;
+      if (animation) {
+        animation.onfinish = null;
+        animation.oncancel = null;
+        running.delete(animation);
+        animation.cancel();
+        animation = null;
+      }
+      expanded = !expanded;
+      syncState();
+      if (reducedMotion.matches) {
+        item.open = expanded;
+        return;
+      }
+      item.open = true;
+      const naturalHeight = inner.getBoundingClientRect().height;
+      const targetHeight = expanded ? naturalHeight : 0;
+      const targetOpacity = expanded ? 1 : 0;
+      const targetTranslate = expanded ? 0 : -6;
+      const spring = springs[expanded ? 'spatial' : 'effects'];
+      const distance = Math.min(1, Math.abs(targetHeight - height) / Math.max(1, naturalHeight));
+      const current = answer.animate(spring.values.map(p => ({
+        height: `${Math.max(0, height + (targetHeight - height) * p)}px`,
+        opacity: Math.max(0, Math.min(1, opacity + (targetOpacity - opacity) * p)),
+        transform: `translateY(${translate + (targetTranslate - translate) * p}px)`,
+      })), {
+        duration: Math.max(100, spring.duration * distance),
+        easing: 'linear', fill: 'both',
+      });
+      animation = current;
+      running.add(current);
+      current.onfinish = () => settle(current);
+      current.oncancel = () => settle(current);
+    });
+    // Browser Find can open native details without a click.
+    item.addEventListener('toggle', () => {
+      if (!animation) { expanded = item.open; syncState(); }
+    });
+  });
+
   const tour = document.querySelector('[data-editor-tour]');
   if (tour) {
     const tabs = Array.from(tour.querySelectorAll('[role="tab"]'));
