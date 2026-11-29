@@ -1,0 +1,20 @@
+[
+  {
+    "id": "read",
+    "label": "Read a note",
+    "command": "lockbook cat /work/brief.md",
+    "output": "# Website refresh\nGoal: make the product easier to understand.\nAudience: people who work with notes every day.\nNext: review the launch copy."
+  },
+  {
+    "id": "write",
+    "label": "Save a result",
+    "command": "printf 'Review the launch copy\\n' | lockbook write /work/next-steps.md\nlockbook cat /work/next-steps.md",
+    "output": "Review the launch copy"
+  },
+  {
+    "id": "search",
+    "label": "Find a note",
+    "command": "lockbook search launch",
+    "output": "Files\n  no matches\n\nContent\n  /work/brief.md\n    …with notes every day. next: review the launch copy. …\n  /work/next-steps.md\n    …review the launch copy …"
+  }
+]

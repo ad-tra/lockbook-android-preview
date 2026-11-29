@@ -170,6 +170,39 @@
     });
   });
 
+  // A small guided transcript of commands run against the local demo account.
+  // The page never executes shell commands or sends notebook data to AI tools.
+  document.querySelectorAll('[data-cli-demo]').forEach(demo => {
+    const tabs = Array.from(demo.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    const select = index => {
+      tabs.forEach((tab, i) => {
+        const selected = i === index;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[i].hidden = !selected;
+        byElement.get(panels[i])?.forEach(animation => animation.cancel());
+      });
+      // Command and real output enter together; controls and terminal frame stay still.
+      move(panels[index], 'fastSpatial', 'transform', p => ({ transform: `translateY(${6 * (1 - p)}px)` }));
+      move(panels[index], 'fastEffects', 'opacity', p => ({ opacity: p }));
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(index));
+      tab.addEventListener('keydown', event => {
+        let next;
+        if (['ArrowRight', 'ArrowDown'].includes(event.key)) next = (index + 1) % tabs.length;
+        if (['ArrowLeft', 'ArrowUp'].includes(event.key)) next = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = tabs.length - 1;
+        if (next === undefined) return;
+        event.preventDefault();
+        select(next);
+        tabs[next].focus();
+      });
+    });
+  });
+
   const tour = document.querySelector('[data-editor-tour]');
   if (tour) {
     const tabs = Array.from(tour.querySelectorAll('[role="tab"]'));
