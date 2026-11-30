@@ -71,9 +71,10 @@
     let direction = 0;
     let travel = 0;
     let scrollFrame = 0;
+    const downloadScrollBuffer = 80;
     const updateDownload = () => {
       if (!navDownload) return;
-      const visible = heroSection.getBoundingClientRect().bottom <= 0 && !nav.classList.contains('is-scroll-hidden');
+      const visible = heroSection.getBoundingClientRect().bottom <= -downloadScrollBuffer && !nav.classList.contains('is-scroll-hidden');
       navDownload.classList.toggle('is-download-visible', visible);
       navDownload.inert = !visible;
       navDownload.setAttribute('aria-hidden', String(!visible));
