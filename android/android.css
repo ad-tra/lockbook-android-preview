@@ -384,3 +384,16 @@
   .android-page[data-palette="clay"] .a-float-antigravity{--a-tool-container:#c1c4e7}
 }
 /* END GENERATED TOOL COLORS */
+
+/* Let the real editor lead on larger screens, at up to its native video width. */
+@media(min-width:601px){
+  .a-editor-tour{grid-template-columns:minmax(0,1fr);gap:28px;max-width:1000px;margin-inline:auto}
+  .a-tour-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+  .a-tour-options button{min-height:88px;padding:16px;text-align:center}
+  .a-note-preview{width:min(100%,720px);border-radius:28px}
+}
+@media(min-width:601px) and (max-width:1000px){
+  .a-tour-options button{min-height:60px;padding:12px 8px}
+  .a-tour-options span{font-size:14px;line-height:20px}
+  .a-tour-options small{display:none}
+}
