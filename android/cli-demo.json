@@ -3,18 +3,18 @@
     "id": "read",
     "label": "Read a note",
     "command": "lockbook cat /work/brief.md",
-    "output": "# 🚀 Website refresh\n🎯 Goal: make the product easier to understand.\n👥 Audience: people who work with notes every day.\n📝 Next: review the launch copy."
+    "output": "# 🌙 After Hours — issue 01\n24 pages. 200 copies. One optimistic deadline.\nPrint budget: $420. Coffee doesn’t count.\nNext: send the cover to the printer."
   },
   {
     "id": "write",
     "label": "Save a result",
-    "command": "printf 'Review the launch copy\\n' | lockbook write /work/next-steps.md\nlockbook cat /work/next-steps.md",
-    "output": "Review the launch copy"
+    "command": "printf 'Send the cover to the printer\\n' | lockbook write /work/next-steps.md\nlockbook cat /work/next-steps.md",
+    "output": "Send the cover to the printer"
   },
   {
     "id": "search",
     "label": "Find a note",
-    "command": "lockbook search launch",
-    "output": "Files\n  no matches\n\nContent\n  /work/brief.md\n    …with notes every day. 📝 next: review the launch copy. …\n  /work/next-steps.md\n    …review the launch copy …"
+    "command": "lockbook search printer",
+    "output": "Files\n  no matches\n\nContent\n  /work/brief.md\n    …next: send the cover to the printer. …\n  /work/next-steps.md\n    …send the cover to the printer …"
   }
 ]

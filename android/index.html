@@ -612,28 +612,28 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
         
         <div class="a-terminal-panel" role="tabpanel" id="cli-panel-read" aria-labelledby="cli-tab-read" tabindex="0" >
           <pre class="a-terminal-command"><code><span aria-hidden="true">$ </span>lockbook cat &#x2F;work&#x2F;brief.md</code></pre>
-          <pre class="a-terminal-output"><code># 🚀 Website refresh
-🎯 Goal: make the product easier to understand.
-👥 Audience: people who work with notes every day.
-📝 Next: review the launch copy.</code></pre>
+          <pre class="a-terminal-output"><code># 🌙 After Hours — issue 01
+24 pages. 200 copies. One optimistic deadline.
+Print budget: $420. Coffee doesn’t count.
+Next: send the cover to the printer.</code></pre>
         </div>
         
         <div class="a-terminal-panel" role="tabpanel" id="cli-panel-write" aria-labelledby="cli-tab-write" tabindex="0" hidden>
-          <pre class="a-terminal-command"><code><span aria-hidden="true">$ </span>printf &#x27;Review the launch copy\n&#x27; | lockbook write &#x2F;work&#x2F;next-steps.md
+          <pre class="a-terminal-command"><code><span aria-hidden="true">$ </span>printf &#x27;Send the cover to the printer\n&#x27; | lockbook write &#x2F;work&#x2F;next-steps.md
 lockbook cat &#x2F;work&#x2F;next-steps.md</code></pre>
-          <pre class="a-terminal-output"><code>Review the launch copy</code></pre>
+          <pre class="a-terminal-output"><code>Send the cover to the printer</code></pre>
         </div>
         
         <div class="a-terminal-panel" role="tabpanel" id="cli-panel-search" aria-labelledby="cli-tab-search" tabindex="0" hidden>
-          <pre class="a-terminal-command"><code><span aria-hidden="true">$ </span>lockbook search launch</code></pre>
+          <pre class="a-terminal-command"><code><span aria-hidden="true">$ </span>lockbook search printer</code></pre>
           <pre class="a-terminal-output"><code>Files
   no matches
 
 Content
   &#x2F;work&#x2F;brief.md
-    …with notes every day. 📝 next: review the launch copy. …
+    …next: send the cover to the printer. …
   &#x2F;work&#x2F;next-steps.md
-    …review the launch copy …</code></pre>
+    …send the cover to the printer …</code></pre>
         </div>
         
       </div>
