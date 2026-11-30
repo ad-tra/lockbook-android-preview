@@ -441,9 +441,9 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
       </div>
       <div class="a-editor-tour" data-editor-tour>
         <div class="a-tour-options" role="tablist" aria-label="Markdown features">
-          <button type="button" id="feature-tasks" role="tab" aria-selected="false" aria-controls="example-tasks" tabindex="-1" data-feature="tasks"><span>Checklists</span><small>Turn the plan into something done.</small></button>
+          <button type="button" id="feature-tasks" role="tab" aria-selected="true" aria-controls="example-tasks" tabindex="0" data-feature="tasks"><span>Checklists</span><small>Turn the plan into something done.</small></button>
           <button type="button" id="feature-tables" role="tab" aria-selected="false" aria-controls="example-tables" tabindex="-1" data-feature="tables"><span>Tables &amp; math</span><small>Plan it out. Work it out.</small></button>
-          <button type="button" id="feature-highlights" role="tab" aria-selected="true" aria-controls="example-highlights" tabindex="0" data-feature="highlights"><span>Text formatting</span><small>Highlights, code, and more.</small></button>
+          <button type="button" id="feature-highlights" role="tab" aria-selected="false" aria-controls="example-highlights" tabindex="-1" data-feature="highlights"><span>Text formatting</span><small>Highlights, code, and more.</small></button>
           <button type="button" id="feature-links" role="tab" aria-selected="false" aria-controls="example-links" tabindex="-1" data-feature="links"><span>Powerful links</span><small>Preview the web. Connect your notes.</small></button>
           <button type="button" id="feature-callouts" role="tab" aria-selected="false" aria-controls="example-callouts" tabindex="-1" data-feature="callouts"><span>Tips &amp; warnings</span><small>Give important things their space.</small></button>
 
@@ -457,7 +457,7 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
               </video>
             </div>
           </div>
-          <div id="example-highlights" class="a-example" role="tabpanel" aria-labelledby="feature-highlights">
+          <div id="example-highlights" class="a-example" role="tabpanel" aria-labelledby="feature-highlights" hidden>
             <div class="a-editor-capture">
               <video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" width="720" height="900" data-editor-video data-demo="highlights" aria-label="Production notes showing standalone highlights, bold, italic, strikethrough, inline and fenced code, subscript, superscript, and underline in Lockbook on Pixel 8 Pro.">
                 <source data-src="/lockbook-android-preview/android/after-hours/highlights-light.mp4?v=demo-formatting-5" type="video/mp4" />
@@ -481,7 +481,7 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
               </video>
             </div>
           </div>
-          <div id="example-tasks" class="a-example" role="tabpanel" aria-labelledby="feature-tasks" hidden>
+          <div id="example-tasks" class="a-example" role="tabpanel" aria-labelledby="feature-tasks">
             <div class="a-editor-capture">
               <video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" width="720" height="900" data-editor-video data-demo="tasks" aria-label="Checking off collecting the first print run, followed by a delivery checklist in the Lockbook editor on Pixel 8 Pro.">
                 <source data-src="/lockbook-android-preview/android/after-hours/tasks-light.mp4?v=demo-split-notes-4" type="video/mp4" />
