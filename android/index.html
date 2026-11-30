@@ -363,7 +363,7 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
 <meta name="application-name" content="Lockbook" />
 <meta property="og:image:type" content="image/jpeg" />
 <link rel="preload" href="/lockbook-android-preview/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/lockbook-android-preview/android/android.css?v=device-container-11" />
+<link rel="stylesheet" href="/lockbook-android-preview/android/android.css?v=powerful-links-12" />
 
 </head>
 
@@ -375,7 +375,7 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
     <a class="a-skip" href="#android-main">Skip to content</a>
     <a class="a-brand" href="https://lockbook.net/" aria-label="Lockbook for Android — home"><img src="/lockbook-android-preview/favicon/favicon.svg" width="30" height="30" alt="" decoding="async" />Lockbook<span class="a-brand-platform">for <img class="a-android-robot" src="/lockbook-android-preview/android/android-robot-v2.svg" width="32" height="19" alt="" decoding="async" /></span></a>
     <nav aria-label="Android page"><a href="#writing">Features</a><a href="#privacy">Privacy</a><a href="#android-pricing">Pricing</a></nav>
-    <a class="a-button a-nav-download" href="https://play.google.com/store/apps/details?id=app.lockbook" aria-label="Get on Google Play" target="_blank" rel="noopener noreferrer"><span class="a-nav-download-full">Get on Google Play</span><span class="a-nav-download-compact" aria-hidden="true">Get app</span></a>
+    <a class="a-button a-nav-download" hidden href="https://play.google.com/store/apps/details?id=app.lockbook" aria-label="Get on Google Play" target="_blank" rel="noopener noreferrer"><span class="a-nav-download-full">Get on Google Play</span><span class="a-nav-download-compact" aria-hidden="true">Get app</span></a>
   </div>
 </header>
 
@@ -443,6 +443,7 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
         <div class="a-tour-options" role="tablist" aria-label="Markdown features">
           <button type="button" id="feature-tables" role="tab" aria-selected="false" aria-controls="example-tables" tabindex="-1" data-feature="tables"><span>Tables &amp; math</span><small>Plan it out. Work it out.</small></button>
           <button type="button" id="feature-highlights" role="tab" aria-selected="true" aria-controls="example-highlights" tabindex="0" data-feature="highlights"><span>Text formatting</span><small>Highlights, code, and more.</small></button>
+          <button type="button" id="feature-links" role="tab" aria-selected="false" aria-controls="example-links" tabindex="-1" data-feature="links"><span>Powerful links</span><small>Preview the web. Connect your notes.</small></button>
           <button type="button" id="feature-callouts" role="tab" aria-selected="false" aria-controls="example-callouts" tabindex="-1" data-feature="callouts"><span>Tips &amp; warnings</span><small>Give important things their space.</small></button>
           <button type="button" id="feature-tasks" role="tab" aria-selected="false" aria-controls="example-tasks" tabindex="-1" data-feature="tasks"><span>Checklists</span><small>Turn the plan into something done.</small></button>
         </div>
@@ -460,6 +461,14 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
               <video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" width="720" height="900" poster="/lockbook-android-preview/android/after-hours/highlights-light.jpg?v=demo-formatting-5" data-editor-video data-demo="highlights" aria-label="Production notes showing standalone highlights, bold, italic, strikethrough, inline and fenced code, subscript, superscript, and underline in Lockbook on Pixel 8 Pro.">
                 <source src="/lockbook-android-preview/android/after-hours/highlights-light.mp4?v=demo-formatting-5" type="video/mp4" />
                 <a href="/lockbook-android-preview/android/after-hours/highlights-light.mp4?v=demo-formatting-5">Watch the editor demo</a>
+              </video>
+            </div>
+          </div>
+          <div id="example-links" class="a-example" role="tabpanel" aria-labelledby="feature-links" hidden>
+            <div class="a-editor-capture">
+              <video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" width="720" height="900" poster="/lockbook-android-preview/android/after-hours/links-light.jpg?v=powerful-links-12" data-editor-video data-demo="links" aria-label="The native Lockbook Android editor showing a rich preview of neofetch issue 922, then typing a bracket and p to suggest and insert a note link.">
+                <source src="/lockbook-android-preview/android/after-hours/links-light.mp4?v=powerful-links-12" type="video/mp4" />
+                <a href="/lockbook-android-preview/android/after-hours/links-light.mp4?v=powerful-links-12">Watch the editor demo</a>
               </video>
             </div>
           </div>
@@ -596,6 +605,7 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
         <a class="a-text-link" href="https://lockbook.net/docs/cli.html">Explore the CLI <span aria-hidden="true">→</span></a>
       </div>
     </div>
+    <div class="a-agent-workflow">
     
     <div class="a-terminal-demo a-terminal-wide" data-cli-demo>
       <div class="a-command-tabs" role="tablist" aria-label="Try the Lockbook CLI">
@@ -632,7 +642,7 @@ Content
         
       </div>
     </div>
-    <div class="a-wrap a-agent-setup" aria-labelledby="agent-access-title">
+    <div class="a-agent-setup" aria-labelledby="agent-access-title">
       <div class="a-agent-setup-head"><h3 id="agent-access-title">Give your agent<br /><strong>just enough access.</strong></h3><p>Scoped accounts. Available with Premium.</p></div>
       <div class="a-agent-timeline" data-agent-timeline>
         <span class="a-agent-rail" aria-hidden="true"><span data-agent-progress></span></span>
@@ -643,6 +653,7 @@ Content
         </ol>
       </div>
       <div class="a-agent-setup-links"><a class="a-text-link" href="https://lockbook.net/docs/scoped-access.html">Set up scoped access <span aria-hidden="true">→</span></a><a class="a-text-link" href="https://lockbook.net/docs/extending.html">Build with Lockbook <span aria-hidden="true">→</span></a></div>
+    </div>
     </div>
   </section>
 
@@ -764,6 +775,6 @@ Content
   })();
 </script>
 
-<script src="/lockbook-android-preview/android/android.js?v=agent-scroll-10" defer></script>
+<script src="/lockbook-android-preview/android/android.js?v=powerful-links-12" defer></script>
 </body>
 </html>

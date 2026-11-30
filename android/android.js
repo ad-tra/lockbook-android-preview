@@ -65,6 +65,7 @@
 
   const nav = document.querySelector('.a-nav');
   const heroSection = document.querySelector('.a-hero');
+  const navDownload = nav?.querySelector('.a-nav-download');
   if (nav && heroSection) {
     let lastY = Math.max(0, window.scrollY);
     let direction = 0;
@@ -76,7 +77,9 @@
       const y = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
       const delta = y - lastY;
       lastY = y;
-      if (heroSection.getBoundingClientRect().bottom > nav.offsetHeight || nav.querySelector(':focus-visible')) {
+      const pastHero = heroSection.getBoundingClientRect().bottom <= 0;
+      if (navDownload) navDownload.hidden = !pastHero;
+      if (!pastHero || nav.querySelector(':focus-visible')) {
         showNav();
         direction = 0;
         travel = 0;
