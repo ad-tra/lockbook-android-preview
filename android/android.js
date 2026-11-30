@@ -213,11 +213,10 @@
     let pointerFrame = 0;
     let pointer = null;
     let toolsVisible = false;
-    const resetLook = () => {
+    const pauseLook = () => {
       cancelAnimationFrame(pointerFrame);
       pointerFrame = 0;
-      pointer = null;
-      marks.forEach(mark => ['x', 'y', 'rx', 'ry'].forEach(axis => mark.style.removeProperty(`--a-look-${axis}`)));
+      // Keep the last applied transform when tracking pauses.
     };
     const updateLook = () => {
       pointerFrame = 0;
@@ -232,26 +231,38 @@
         mark.style.setProperty('--a-look-ry', `${(x * 10).toFixed(2)}deg`);
       });
     };
-    agentIntro.addEventListener('pointermove', event => {
+    const queueLook = () => {
+      if (toolsVisible && pointer && !pointerFrame && !reducedMotion.matches && finePointer.matches) {
+        pointerFrame = requestAnimationFrame(updateLook);
+      }
+    };
+    // Track across the viewport, including outside the intro's bounds.
+    window.addEventListener('pointermove', event => {
       if (event.pointerType !== 'mouse' || reducedMotion.matches || !finePointer.matches) return;
       pointer = { x: event.clientX, y: event.clientY };
-      if (!pointerFrame) pointerFrame = requestAnimationFrame(updateLook);
+      queueLook();
     }, { passive: true });
-    agentIntro.addEventListener('pointerleave', resetLook);
+    const forgetPointer = () => { pointer = null; pauseLook(); };
+    document.documentElement.addEventListener('pointerleave', forgetPointer);
+    window.addEventListener('blur', forgetPointer);
+    window.addEventListener('scroll', queueLook, { passive: true });
+    window.addEventListener('resize', queueLook);
     const setToolVisibility = visible => {
       toolsVisible = visible && !document.hidden;
       agentIntro.classList.toggle('is-tools-visible', toolsVisible && !reducedMotion.matches);
-      if (!toolsVisible) resetLook();
+      if (!toolsVisible) pauseLook();
+      else queueLook();
     };
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(entries => setToolVisibility(entries[0].isIntersecting)).observe(agentIntro);
     } else setToolVisibility(true);
     document.addEventListener('visibilitychange', () => {
+      if (document.hidden) forgetPointer();
       const box = agentIntro.getBoundingClientRect();
       setToolVisibility(box.bottom > 0 && box.top < innerHeight);
     });
-    reducedMotion.addEventListener('change', () => { resetLook(); setToolVisibility(toolsVisible); });
-    finePointer.addEventListener('change', resetLook);
+    reducedMotion.addEventListener('change', () => { pauseLook(); setToolVisibility(toolsVisible); });
+    finePointer.addEventListener('change', () => { pauseLook(); queueLook(); });
   }
 
   const agentTimeline = document.querySelector('[data-agent-timeline]');
