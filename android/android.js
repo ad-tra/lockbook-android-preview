@@ -71,14 +71,21 @@
     let direction = 0;
     let travel = 0;
     let scrollFrame = 0;
-    const showNav = () => nav.classList.remove('is-scroll-hidden');
+    const updateDownload = () => {
+      if (!navDownload) return;
+      const visible = heroSection.getBoundingClientRect().bottom <= 0 && !nav.classList.contains('is-scroll-hidden');
+      navDownload.classList.toggle('is-download-visible', visible);
+      navDownload.inert = !visible;
+      navDownload.setAttribute('aria-hidden', String(!visible));
+    };
+    const showNav = () => { nav.classList.remove('is-scroll-hidden'); updateDownload(); };
     const updateNav = () => {
       scrollFrame = 0;
       const y = Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
       const delta = y - lastY;
       lastY = y;
       const pastHero = heroSection.getBoundingClientRect().bottom <= 0;
-      if (navDownload) navDownload.hidden = !pastHero;
+      updateDownload();
       if (!pastHero || nav.querySelector(':focus-visible')) {
         showNav();
         direction = 0;
@@ -91,7 +98,7 @@
       direction = nextDirection;
       // Ignore tiny scroll jitter; upward scrolling reveals the navigation sooner.
       if (direction < 0 && travel >= 8) showNav();
-      if (direction > 0 && travel >= 12) nav.classList.add('is-scroll-hidden');
+      if (direction > 0 && travel >= 12) { nav.classList.add('is-scroll-hidden'); updateDownload(); }
     };
     const queueNavUpdate = () => {
       if (!scrollFrame) scrollFrame = requestAnimationFrame(updateNav);
