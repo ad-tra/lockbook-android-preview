@@ -101,7 +101,7 @@
 .a-section{padding:112px 0;scroll-margin-top:24px}.a-section-head{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:48px}.a-section-head>p{color:var(--a-muted);font-size:var(--a-body-large);line-height:var(--a-body-large-line)}
 .a-writing-subheader{margin:16px 0 0;color:var(--a-muted);font-size:var(--a-title-large);line-height:var(--a-title-large-line);font-weight:var(--a-weight-regular)}
 .a-writing{background:var(--a-surface);border-radius:40px 40px 0 0}
-.a-editor-tour{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:stretch}
+.a-editor-tour{display:grid;grid-template-columns:305px minmax(0,1fr);gap:32px;align-items:stretch}
 .a-tour-options{display:flex;flex-direction:column;gap:8px;position:relative;isolation:isolate}.a-tour-options button{position:relative;border:0;border-radius:20px;background:transparent;color:var(--a-ink);text-align:left;padding:18px 24px;font:inherit;cursor:pointer;min-height:88px;transition:background-color var(--a-motion-fast-effects-time) var(--a-motion-fast-effects),font-weight var(--a-motion-fast-effects-time) var(--a-motion-fast-effects)}
 .a-tour-options button:hover{background:color-mix(in srgb,var(--a-container) 60%,transparent)}.a-tour-options button[aria-selected="true"]{background:var(--a-container)}
 .a-tour-options span{display:block;font-weight:500;font-size:16px;line-height:24px;letter-spacing:.15px;transition:font-weight var(--a-motion-fast-effects-time) var(--a-motion-fast-effects)}.a-tour-options button[aria-selected="true"] span{font-weight:700}.a-tour-options small{display:block;color:var(--a-muted);font-size:14px;line-height:20px;letter-spacing:.25px;margin-top:4px}
@@ -387,9 +387,9 @@
 
 /* Enlarge desktop recordings while preserving the feature list beside them. */
 @media(min-width:801px){
-  .a-writing>.a-wrap{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto 1fr;gap:32px;align-items:start}
+  .a-writing>.a-wrap{display:grid;grid-template-columns:305px minmax(0,1fr);grid-template-rows:auto 1fr;gap:32px;align-items:start}
   .a-writing .a-section-head{grid-column:1;grid-row:1;display:block;margin-bottom:0}
   .a-editor-tour{display:contents}
   .a-tour-options{grid-column:1;grid-row:2;align-self:start}
-  .a-note-preview{grid-column:2;grid-row:1 / span 2;width:min(100%,600px)}
+  .a-note-preview{grid-column:2;grid-row:1 / span 2;width:100%;justify-self:center}
 }
