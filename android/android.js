@@ -436,7 +436,7 @@
     new ResizeObserver(entries => {
       const width = entries[0].contentRect.width;
       if (width !== lastWidth) { lastWidth = width; sync(); }
-    }).observe(tour);
+    }).observe(options);
     document.fonts.ready.then(sync);
     sync();
   }

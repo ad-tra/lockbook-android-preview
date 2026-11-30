@@ -387,5 +387,9 @@
 
 /* Enlarge desktop recordings while preserving the feature list beside them. */
 @media(min-width:801px){
-  .a-note-preview{width:min(100%,600px)}
+  .a-writing>.a-wrap{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:auto 1fr;gap:32px;align-items:start}
+  .a-writing .a-section-head{grid-column:1;grid-row:1;display:block;margin-bottom:0}
+  .a-editor-tour{display:contents}
+  .a-tour-options{grid-column:1;grid-row:2;align-self:start}
+  .a-note-preview{grid-column:2;grid-row:1 / span 2;width:min(100%,600px)}
 }
