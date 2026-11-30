@@ -3,7 +3,7 @@
     "id": "read",
     "label": "Read a note",
     "command": "lockbook cat /work/brief.md",
-    "output": "# Website refresh\nGoal: make the product easier to understand.\nAudience: people who work with notes every day.\nNext: review the launch copy."
+    "output": "# 🚀 Website refresh\n🎯 Goal: make the product easier to understand.\n👥 Audience: people who work with notes every day.\n📝 Next: review the launch copy."
   },
   {
     "id": "write",
@@ -15,6 +15,6 @@
     "id": "search",
     "label": "Find a note",
     "command": "lockbook search launch",
-    "output": "Files\n  no matches\n\nContent\n  /work/brief.md\n    …with notes every day. next: review the launch copy. …\n  /work/next-steps.md\n    …review the launch copy …"
+    "output": "Files\n  no matches\n\nContent\n  /work/brief.md\n    …with notes every day. 📝 next: review the launch copy. …\n  /work/next-steps.md\n    …review the launch copy …"
   }
 ]
