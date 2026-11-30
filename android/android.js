@@ -535,6 +535,50 @@
     });
   }
 
+  // A few quiet scroll entrances share the same Material springs as the file cards.
+  // Headings stay still; each list/card/stage moves once, without nested entrances.
+  const scrollGroups = Array.from(document.querySelectorAll('[data-scroll-reveal]'));
+  if (scrollGroups.length && !reducedMotion.matches && 'IntersectionObserver' in window) {
+    const pending = new Map();
+    const profiles = {
+      list: [{ delay: 0, y: 24 }, { delay: 65, y: 20 }, { delay: 110, y: 16 }],
+      cards: [{ delay: 0, y: 28 }, { delay: 90, y: 20 }],
+      stage: [{ delay: 0, y: 24, scale: .985 }],
+    };
+    const reveal = (group, animate = true) => {
+      const items = pending.get(group);
+      if (!items) return;
+      pending.delete(group);
+      observer.unobserve(group);
+      const beats = profiles[group.dataset.scrollReveal];
+      items.forEach((item, index) => {
+        item.classList.remove('a-scroll-reveal-pending');
+        if (!animate || reducedMotion.matches) return;
+        const beat = beats[index] || beats[beats.length - 1];
+        move(item, 'spatial', 'transform', p => ({
+          transform: `translateY(${beat.y * (1 - p)}px) scale(${(beat.scale || 1) + (1 - (beat.scale || 1)) * p})`,
+        }), beat.delay);
+        move(item, 'effects', 'opacity', p => ({ opacity: p }), beat.delay);
+      });
+    };
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) reveal(entry.target);
+      });
+    }, { threshold: .18, rootMargin: '0px 0px -10% 0px' });
+    scrollGroups.forEach(group => {
+      const items = group.dataset.scrollReveal === 'stage' ? [group] : Array.from(group.children);
+      pending.set(group, items);
+      items.forEach(item => item.classList.add('a-scroll-reveal-pending'));
+      observer.observe(group);
+      // Keyboard focus must never wait for a delayed visual entrance.
+      group.addEventListener('focusin', () => reveal(group, false), { once: true });
+    });
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) Array.from(pending.keys()).forEach(group => reveal(group, false));
+    });
+  }
+
   const cryptoSection = document.querySelector('[data-crypto-section]');
   if (cryptoSection) {
     const texts = Array.from(cryptoSection.querySelectorAll('[data-crypto-text]'), element => {

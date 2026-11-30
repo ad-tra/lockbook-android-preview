@@ -363,7 +363,7 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
 <meta name="application-name" content="Lockbook" />
 <meta property="og:image:type" content="image/jpeg" />
 <link rel="preload" href="/lockbook-android-preview/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="/lockbook-android-preview/android/android.css?v=editor-order-31" />
+<link rel="stylesheet" href="/lockbook-android-preview/android/android.css?v=scroll-reveals-32" />
 
 </head>
 
@@ -468,8 +468,8 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
           <div id="example-links" class="a-example" role="tabpanel" aria-labelledby="feature-links" hidden>
             <div class="a-editor-capture">
               <video muted playsinline loop preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" width="720" height="900" data-editor-video data-demo="links" aria-label="The native Lockbook Android editor showing a rich preview of neofetch issue 922, then typing a bracket and p to suggest and insert a note link.">
-                <source data-src="/lockbook-android-preview/android/after-hours/links-light.mp4?v=editor-order-31" type="video/mp4" />
-                <a href="/lockbook-android-preview/android/after-hours/links-light.mp4?v=editor-order-31">Watch the editor demo</a>
+                <source data-src="/lockbook-android-preview/android/after-hours/links-light.mp4?v=scroll-reveals-32" type="video/mp4" />
+                <a href="/lockbook-android-preview/android/after-hours/links-light.mp4?v=scroll-reveals-32">Watch the editor demo</a>
               </video>
             </div>
           </div>
@@ -542,7 +542,7 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
         <h2 id="native-title">Made for<br /><strong>your Android.</strong></h2>
         <p>A notebook that feels at home on your phone, with your colors, biometric lock, and notes you can use offline.</p>
       </div>
-      <ul class="a-native-features" role="list">
+      <ul class="a-native-features" role="list" data-scroll-reveal="list">
         <li>
           <span class="a-native-icon"><svg width="28" height="28" aria-hidden="true" focusable="false"><use href="/lockbook-android-preview/android/icons.svg#offline" /></svg></span>
           <div><h3>Keep working offline</h3><p>Your notes live on your device. Write without a connection, then sync when you’re back online.</p></div>
@@ -582,7 +582,7 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
     </div>
   </section>
 
-  <section class="a-section a-pricing" id="android-pricing" aria-labelledby="pricing-title"><div class="a-wrap"><div class="a-section-head"><h2 id="pricing-title"><strong>Every feature</strong><br />from your first note.</h2><p>Start free. Upgrade when you need more storage for your notebook.</p></div><div class="a-plans"><article><h3>Free</h3><p class="a-price">$0</p><p>25 MB of encrypted storage</p><ul><li>Every editor feature</li><li>Notes, drawings, and shared folders</li><li>Offline access and encrypted sync</li></ul><a class="a-button" href="https://play.google.com/store/apps/details?id=app.lockbook" target="_blank" rel="noopener noreferrer">Get on Google Play</a></article><article><h3>Premium</h3><p class="a-price">$2.99<span> / month</span></p><p>30 GB of encrypted storage</p><ul><li>Everything in Free</li><li>More room for images and PDFs</li><li><a href="https://lockbook.net/docs/scoped-access.html">Scoped access</a></li></ul><a class="a-text-link" href="https://lockbook.net/#pricing">See storage plans</a></article></div></div></section>
+  <section class="a-section a-pricing" id="android-pricing" aria-labelledby="pricing-title"><div class="a-wrap"><div class="a-section-head"><h2 id="pricing-title"><strong>Every feature</strong><br />from your first note.</h2><p>Start free. Upgrade when you need more storage for your notebook.</p></div><div class="a-plans" data-scroll-reveal="cards"><article><h3>Free</h3><p class="a-price">$0</p><p>25 MB of encrypted storage</p><ul><li>Every editor feature</li><li>Notes, drawings, and shared folders</li><li>Offline access and encrypted sync</li></ul><a class="a-button" href="https://play.google.com/store/apps/details?id=app.lockbook" target="_blank" rel="noopener noreferrer">Get on Google Play</a></article><article><h3>Premium</h3><p class="a-price">$2.99<span> / month</span></p><p>30 GB of encrypted storage</p><ul><li>Everything in Free</li><li>More room for images and PDFs</li><li><a href="https://lockbook.net/docs/scoped-access.html">Scoped access</a></li></ul><a class="a-text-link" href="https://lockbook.net/#pricing">See storage plans</a></article></div></div></section>
 
   <section class="a-section a-faq" id="faq" aria-labelledby="faq-title">
     <div class="a-wrap a-faq-grid">
@@ -620,7 +620,7 @@ code,kbd,samp{font-family:var(--mono);font-size:.85em}
         <p>Write on your phone, sketch on a tablet, and spread out on desktop. Your notes and files sync between native apps with end-to-end encryption.</p>
       </div>
       <div class="a-device-container">
-        <div class="a-device-stage" role="group" aria-label="Lockbook on a laptop">
+        <div class="a-device-stage" data-scroll-reveal="stage" role="group" aria-label="Lockbook on a laptop">
           <div class="a-device a-device-laptop">
             <div class="a-device-screen"><picture><source type="image/webp" srcset="/lockbook-android-preview/android/responsive/desktop-640.webp 640w, /lockbook-android-preview/android/responsive/desktop-1280.webp 1280w, /lockbook-android-preview/android/responsive/desktop-1600.webp 1600w" sizes="(max-width: 600px) calc((100vw - 88px) * .96), (max-width: 900px) calc((100vw - 160px) * .9), (max-width: 1100px) calc((100vw - 224px) * .9), min(936px, calc((100vw - 256px) * .9))" /><img src="/lockbook-android-preview/shots/mac-editor.png" width="1600" height="1107" loading="lazy" decoding="async" alt="Lockbook on a laptop with a Markdown editor and file tree" /></picture></div>
           </div>
@@ -780,6 +780,6 @@ Content
   })();
 </script>
 
-<script src="/lockbook-android-preview/android/android.js?v=editor-order-31" defer></script>
+<script src="/lockbook-android-preview/android/android.js?v=scroll-reveals-32" defer></script>
 </body>
 </html>
