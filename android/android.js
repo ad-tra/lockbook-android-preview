@@ -456,7 +456,9 @@
     });
   }
   for (const video of editorVideos) {
-    const original = video.querySelector('source').getAttribute('src');
+    // The template deliberately has no poster or playable source: the browser's
+    // preload scanner must not request light assets before we know the theme.
+    const original = video.querySelector('source').getAttribute('data-src');
     video.muted = true;
     const update = () => {
       const mode = demoTheme.matches ? 'dark' : 'light';
