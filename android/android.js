@@ -387,8 +387,9 @@
       positioned = true;
     }
 
-    function select(tab) {
+    function select(tab, replay = true) {
       const next = tabs.indexOf(tab);
+      if (next === active && !replay) return;
       const video = panels[next].querySelector('video');
       if (video) {
         video.pause();
@@ -418,7 +419,7 @@
     }
 
     tabs.forEach((tab, index) => {
-      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('click', () => chooseFeature(tab));
       tab.addEventListener('keydown', event => {
         let next;
         if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
@@ -427,7 +428,7 @@
         if (event.key === 'End') next = tabs.length - 1;
         if (next === undefined) return;
         event.preventDefault();
-        select(tabs[next]);
+        chooseFeature(tabs[next]);
         tabs[next].focus();
       });
     });
@@ -439,6 +440,69 @@
     }).observe(options);
     document.fonts.ready.then(sync);
     sync();
+
+    const section = tour.closest('.a-writing');
+    const stage = section.querySelector('.a-wrap');
+    const desktopTour = window.matchMedia('(min-width: 1001px) and (min-height: 700px)');
+    let scrollEnabled = false;
+    let stepDistance = 0;
+    let scrollStart = 0;
+    let tourFrame = 0;
+    let jumpTarget = null;
+    function chooseFeature(tab) {
+      select(tab);
+      if (!scrollEnabled) return;
+      jumpTarget = Math.max(0, scrollStart + tabs.indexOf(tab) * stepDistance + stepDistance * .25);
+      window.scrollTo({ top: jumpTarget, behavior: 'smooth' });
+    }
+    function updateScrollFeature() {
+      tourFrame = 0;
+      if (!scrollEnabled) return;
+      if (jumpTarget !== null) {
+        if (Math.abs(window.scrollY - jumpTarget) > 3) return;
+        jumpTarget = null;
+      }
+      const bounds = section.getBoundingClientRect();
+      if (bounds.bottom < 0 || bounds.top > innerHeight) return;
+      const progress = window.scrollY - scrollStart;
+      if (progress < 0) return;
+      const next = Math.max(0, Math.min(tabs.length - 1, Math.floor(progress / stepDistance)));
+      // A small dead band prevents replaying two clips around a boundary.
+      if (next === active + 1 && progress < next * stepDistance + 24) return;
+      if (next === active - 1 && progress > active * stepDistance - 24) return;
+      select(tabs[next], false);
+    }
+    function queueScrollFeature() {
+      if (scrollEnabled && !tourFrame) tourFrame = requestAnimationFrame(updateScrollFeature);
+    }
+    function measureScrollTour() {
+      scrollEnabled = desktopTour.matches && !reducedMotion.matches;
+      section.classList.toggle('is-scroll-tour', scrollEnabled);
+      jumpTarget = null;
+      if (scrollEnabled) {
+        stepDistance = Math.max(560, window.innerHeight * .8);
+        const style = getComputedStyle(section);
+        const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+        section.style.minHeight = `${stage.getBoundingClientRect().height + stepDistance * tabs.length + padding}px`;
+        scrollStart = window.scrollY + section.getBoundingClientRect().top + parseFloat(style.paddingTop) - parseFloat(getComputedStyle(stage).top);
+      } else {
+        section.style.removeProperty('min-height');
+      }
+      positionIndicator(false);
+      queueScrollFeature();
+    }
+    window.addEventListener('scroll', queueScrollFeature, { passive: true });
+    window.addEventListener('resize', measureScrollTour);
+    // User input interrupts a button's smooth jump immediately; no scroll capture.
+    window.addEventListener('wheel', () => { jumpTarget = null; }, { passive: true });
+    window.addEventListener('pointerdown', () => { jumpTarget = null; }, { passive: true });
+    window.addEventListener('keydown', event => {
+      if (['PageDown', 'PageUp', 'Home', 'End', ' ', 'Escape'].includes(event.key)) jumpTarget = null;
+    });
+    desktopTour.addEventListener('change', measureScrollTour);
+    reducedMotion.addEventListener('change', measureScrollTour);
+    document.fonts.ready.then(measureScrollTour);
+    requestAnimationFrame(measureScrollTour);
   }
 
   // Muted inline demos autoplay only in the active, visible panel.
