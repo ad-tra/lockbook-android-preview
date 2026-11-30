@@ -82,5 +82,14 @@
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
     "markUrl": "https://www.microsoft.com/windows"
+  },
+  {
+    "file": "antigravity.svg",
+    "name": "Google Antigravity",
+    "source": "https://antigravity.google/favicon.svg",
+    "author": "Google",
+    "trademark": true,
+    "markUrl": "https://antigravity.google/",
+    "modifications": "Removed favicon background circle and cropped viewBox; original mark paths and colors preserved."
   }
 ]

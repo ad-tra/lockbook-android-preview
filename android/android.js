@@ -183,12 +183,12 @@
       agentIntro.classList.remove('is-orbit-ready');
       if (reducedMotion.matches) return;
       floats.forEach((element, index) => {
-        const x = [24, 0, -24][index] || 0;
-        const y = index === 1 ? 28 : 36;
+        const x = [16, 12, -16, -12][index] || 0;
+        const y = index % 2 ? 12 : -12;
         move(element, 'spatial', 'transform', p => ({
           transform: `translate(${x * (1 - p)}px,${y * (1 - p)}px) scale(${0.92 + 0.08 * p})`,
-        }), index * 70);
-        move(element, 'effects', 'opacity', p => ({ opacity: p }), index * 70);
+        }), [0, 90, 45, 125][index] || 0);
+        move(element, 'effects', 'opacity', p => ({ opacity: p }), [0, 90, 45, 125][index] || 0);
       });
     };
     if (!reducedMotion.matches && 'IntersectionObserver' in window) {
@@ -205,6 +205,53 @@
         if (reducedMotion.matches) { revealTools(); enter.disconnect(); }
       });
     } else revealTools();
+
+    // Keep the shape, label, and hit target still. Separate inner layers let the
+    // ambient bob and the pointer response compose without fighting the entrance.
+    const marks = floats.map(element => element.querySelector('.a-agent-float-art img'));
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let pointerFrame = 0;
+    let pointer = null;
+    let toolsVisible = false;
+    const resetLook = () => {
+      cancelAnimationFrame(pointerFrame);
+      pointerFrame = 0;
+      pointer = null;
+      marks.forEach(mark => ['x', 'y', 'rx', 'ry'].forEach(axis => mark.style.removeProperty(`--a-look-${axis}`)));
+    };
+    const updateLook = () => {
+      pointerFrame = 0;
+      if (!pointer || reducedMotion.matches || !finePointer.matches || !toolsVisible) return;
+      marks.forEach(mark => {
+        const box = mark.closest('.a-agent-float-art').getBoundingClientRect();
+        const x = Math.max(-1, Math.min(1, (pointer.x - box.left - box.width / 2) / 260));
+        const y = Math.max(-1, Math.min(1, (pointer.y - box.top - box.height / 2) / 200));
+        mark.style.setProperty('--a-look-x', `${(x * 3).toFixed(2)}px`);
+        mark.style.setProperty('--a-look-y', `${(y * 3).toFixed(2)}px`);
+        mark.style.setProperty('--a-look-rx', `${(-y * 4).toFixed(2)}deg`);
+        mark.style.setProperty('--a-look-ry', `${(x * 4).toFixed(2)}deg`);
+      });
+    };
+    agentIntro.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || reducedMotion.matches || !finePointer.matches) return;
+      pointer = { x: event.clientX, y: event.clientY };
+      if (!pointerFrame) pointerFrame = requestAnimationFrame(updateLook);
+    }, { passive: true });
+    agentIntro.addEventListener('pointerleave', resetLook);
+    const setToolVisibility = visible => {
+      toolsVisible = visible && !document.hidden;
+      agentIntro.classList.toggle('is-tools-visible', toolsVisible && !reducedMotion.matches);
+      if (!toolsVisible) resetLook();
+    };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => setToolVisibility(entries[0].isIntersecting)).observe(agentIntro);
+    } else setToolVisibility(true);
+    document.addEventListener('visibilitychange', () => {
+      const box = agentIntro.getBoundingClientRect();
+      setToolVisibility(box.bottom > 0 && box.top < innerHeight);
+    });
+    reducedMotion.addEventListener('change', () => { resetLook(); setToolVisibility(toolsVisible); });
+    finePointer.addEventListener('change', resetLook);
   }
 
   const agentTimeline = document.querySelector('[data-agent-timeline]');

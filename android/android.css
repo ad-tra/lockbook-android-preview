@@ -283,24 +283,28 @@
 .a-logo-well{display:grid;place-items:center;flex-shrink:0;width:44px;height:44px;border-radius:14px;background:#fff;border:1px solid #e3e6ed}
 .a-logo-well img{display:block;object-fit:contain;max-width:100%}
 .a-device-footer .a-text-link{min-height:44px;display:inline-flex;align-items:center;gap:8px}
-/* The headline and terminal stay still while the three tool marks arrive together. */
+/* Tool marks flank the stationary heading; only their inner artwork follows the pointer. */
 .a-agents{background:var(--a-surface);border-radius:40px;padding-top:72px}
-.a-agent-intro{max-width:1200px;margin:0 auto 48px;position:relative;padding-top:188px}
-.a-agent-heading{text-align:center;padding-inline:24px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.a-agent-intro{max-width:1200px;margin:0 auto 48px;position:relative;min-height:292px;display:grid;align-items:center;padding:16px 0}
+.a-agent-heading{width:calc(100% - 280px);max-width:640px;margin-inline:auto;text-align:center;padding-inline:16px;display:flex;flex-direction:column;align-items:center;gap:20px}
 .android-page .a-agent-heading h2{font-size:var(--a-display-large);line-height:var(--a-display-large-line);margin:0}
 .a-agent-heading p{color:var(--a-muted);max-width:42ch;margin:0}
 .a-agent-heading .a-text-link{display:inline-flex;gap:8px;align-items:center;min-height:44px}
-.a-agent-orbit{position:absolute;inset:0 0 auto;height:172px;list-style:none;padding:0;margin:0}
-.a-agent-float{position:absolute;width:128px;margin-left:-64px;text-align:center}
-.a-float-claude{left:25%;top:36px}
-.a-float-codex{left:50%;top:0}
-.a-float-opencode{left:75%;top:36px}
+.a-agent-orbit{position:absolute;inset:0;list-style:none;padding:0;margin:0}
+.a-agent-float{position:absolute;width:112px;text-align:center}
+.a-float-claude{left:4%;top:8%;--a-bob-duration:5.2s;--a-bob-delay:-1.4s}
+.a-float-codex{left:8%;bottom:5%;--a-bob-duration:5.8s;--a-bob-delay:-3.1s}
+.a-float-opencode{right:4%;top:8%;--a-bob-duration:5.5s;--a-bob-delay:-.6s}
+.a-float-antigravity{right:8%;bottom:5%;--a-bob-duration:6.1s;--a-bob-delay:-2.5s}
 .a-agent-float a{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--a-ink);font-size:14px;line-height:20px;text-decoration:none;border-radius:20px}
-.a-agent-float-art{display:grid;place-items:center;position:relative;isolation:isolate;width:112px;height:112px}
+.a-agent-float-art{display:grid;place-items:center;position:relative;isolation:isolate;width:80px;height:80px}
 .a-agent-float-art::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--a-container);border-radius:28px;transition:background-color var(--a-motion-effects-time) var(--a-motion-effects)}
 @supports (mask-image:url("/lockbook-android-preview/android/shapes/circle.svg")){.a-agent-float-art::before{border-radius:0;-webkit-mask:var(--a-catalogue-shape) center/contain no-repeat;mask:var(--a-catalogue-shape) center/contain no-repeat}}
 @media(prefers-color-scheme:dark){.a-agent-float-art::before{background:color-mix(in srgb,var(--a-container) 45%,white)}}
-.a-agent-float-art img{display:block;object-fit:contain;transition:scale var(--a-motion-fast-spatial-time) var(--a-motion-fast-spatial)}
+.a-agent-mark{display:grid;place-items:center;animation:a-tool-bob var(--a-bob-duration,5.5s) ease-in-out var(--a-bob-delay,0s) infinite;animation-play-state:paused}
+.is-tools-visible .a-agent-mark{animation-play-state:running}
+.a-agent-float-art img{display:block;object-fit:contain;max-width:40px;max-height:36px;transform:perspective(400px) translate3d(var(--a-look-x,0px),var(--a-look-y,0px),0) rotateX(var(--a-look-rx,0deg)) rotateY(var(--a-look-ry,0deg));transition:transform 450ms cubic-bezier(.2,0,0,1),scale var(--a-motion-fast-spatial-time) var(--a-motion-fast-spatial)}
+@keyframes a-tool-bob{0%,100%{transform:translateY(2px)}50%{transform:translateY(-2px)}}
 .a-agent-float a:hover img{scale:1.06}
 .a-agent-float a:focus-visible,.a-command-tabs button:focus-visible,.a-terminal-panel:focus-visible{outline:3px solid var(--a-primary);outline-offset:5px}
 .is-orbit-ready [data-agent-float]{opacity:0}
@@ -339,8 +343,8 @@
 .a-agent-setup-links{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:8px 32px;margin-top:24px}
 .a-agent-setup-links .a-text-link{display:inline-flex;gap:8px;align-items:center;min-height:44px}
 @media(max-width:900px){.a-device-container{padding:48px}}
-@media(max-width:600px){.a-device-container{padding:32px 24px;border-radius:28px}.a-device-stage{margin:0 auto 32px}.a-device-laptop{width:96%}.a-device-laptop .a-device-screen{padding:6px;border-radius:12px 12px 4px 4px}.a-device-laptop::after{height:9px;margin-inline:-2%}.a-platforms{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:16px}.a-platforms li{font-size:13px}.a-agents{border-radius:28px;padding-top:48px}.a-agent-intro{padding-top:148px;margin-bottom:32px}.a-agent-orbit{height:138px}.a-agent-float{width:96px;margin-left:-48px}.a-float-claude{left:18%;top:24px}.a-float-codex{top:0}.a-float-opencode{left:82%;top:24px}.a-agent-float-art{width:84px;height:84px}.a-agent-float-art img{max-width:42px;max-height:36px}.a-agent-float a{font-size:12px}.android-page .a-agent-heading h2{font-size:var(--a-display-medium);line-height:var(--a-display-medium-line)}.a-agent-heading{padding-inline:24px;gap:16px}.a-terminal-wide{width:100%}.a-command-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:16px}.a-command-tabs button{padding:10px 6px;font-size:12px}.a-terminal{border-radius:20px}.a-terminal-panel{padding:24px 20px;min-height:304px}.a-terminal pre{font-size:12px}.a-terminal-bar{padding:16px 20px;font-size:11px}.a-agent-setup{margin-top:0}.a-agent-steps li{grid-template-columns:40px minmax(0,1fr);gap:16px;min-height:220px;padding:24px 0 32px}.a-agent-step-number{width:40px;height:40px;font-size:18px}.a-agent-rail{left:18px}.a-agent-steps h4{font-size:20px;line-height:28px;margin-top:6px}.a-agent-steps pre{padding:14px;font-size:12px}.a-agent-setup-links{justify-content:flex-start;gap:8px 24px}.android-page .a-agent-setup-head h3{font-size:28px;line-height:36px}}
-@media(prefers-reduced-motion:reduce){.is-orbit-ready [data-agent-float]{opacity:1}.a-agent-float a:hover img{scale:1}}
+@media(max-width:600px){.a-device-container{padding:32px 24px;border-radius:28px}.a-device-stage{margin:0 auto 32px}.a-device-laptop{width:96%}.a-device-laptop .a-device-screen{padding:6px;border-radius:12px 12px 4px 4px}.a-device-laptop::after{height:9px;margin-inline:-2%}.a-platforms{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:16px}.a-platforms li{font-size:13px}.a-agents{border-radius:28px;padding-top:48px}.a-agent-intro{min-height:288px;margin-bottom:32px;padding:0}.a-agent-float{width:72px}.a-float-claude{left:0;top:10%}.a-float-codex{left:2%;bottom:10%}.a-float-opencode{right:0;top:10%}.a-float-antigravity{right:2%;bottom:10%}.a-agent-float-art{width:52px;height:52px}.a-agent-float-art img{max-width:28px;max-height:26px}.a-agent-float a{font-size:10px;line-height:16px;gap:4px}.android-page .a-agent-heading h2{font-size:var(--a-display-medium);line-height:var(--a-display-medium-line)}.a-agent-heading{width:calc(100% - 144px);padding-inline:0;gap:12px}.a-agent-heading p{font-size:14px;line-height:20px}.android-page .a-agent-heading h2{font-size:clamp(28px,8vw,40px);line-height:1.15}.a-terminal-wide{width:100%}.a-command-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:16px}.a-command-tabs button{padding:10px 6px;font-size:12px}.a-terminal{border-radius:20px}.a-terminal-panel{padding:24px 20px;min-height:304px}.a-terminal pre{font-size:12px}.a-terminal-bar{padding:16px 20px;font-size:11px}.a-agent-setup{margin-top:0}.a-agent-steps li{grid-template-columns:40px minmax(0,1fr);gap:16px;min-height:220px;padding:24px 0 32px}.a-agent-step-number{width:40px;height:40px;font-size:18px}.a-agent-rail{left:18px}.a-agent-steps h4{font-size:20px;line-height:28px;margin-top:6px}.a-agent-steps pre{padding:14px;font-size:12px}.a-agent-setup-links{justify-content:flex-start;gap:8px 24px}.android-page .a-agent-setup-head h3{font-size:28px;line-height:36px}}
+@media(prefers-reduced-motion:reduce){.is-orbit-ready [data-agent-float]{opacity:1}.a-agent-float a:hover img{scale:1}.a-agent-mark{animation:none}.a-agent-float-art img{transform:none;transition:none}}
 
 .a-nav-download[hidden]{display:none}
 @media(max-width:600px){.a-tour-options button:last-of-type:nth-of-type(odd){grid-column:1 / -1}}
