@@ -170,6 +170,85 @@
     });
   });
 
+  const agentIntro = document.querySelector('[data-agent-intro]');
+  if (agentIntro) {
+    const floats = Array.from(agentIntro.querySelectorAll('[data-agent-float]'));
+    let entered = false;
+    const revealTools = () => {
+      if (entered) return;
+      entered = true;
+      agentIntro.classList.remove('is-orbit-ready');
+      if (reducedMotion.matches) return;
+      floats.forEach((element, index) => {
+        const x = [24, 0, -24][index] || 0;
+        const y = index === 1 ? 28 : 36;
+        move(element, 'spatial', 'transform', p => ({
+          transform: `translate(${x * (1 - p)}px,${y * (1 - p)}px) scale(${0.92 + 0.08 * p})`,
+        }), index * 70);
+        move(element, 'effects', 'opacity', p => ({ opacity: p }), index * 70);
+      });
+    };
+    if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+      agentIntro.classList.add('is-orbit-ready');
+      const enter = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          revealTools();
+          enter.disconnect();
+        }
+      }, { threshold: 0.25 });
+      enter.observe(agentIntro);
+      agentIntro.addEventListener('focusin', revealTools, { once: true });
+      reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) { revealTools(); enter.disconnect(); }
+      });
+    } else revealTools();
+  }
+
+  const agentTimeline = document.querySelector('[data-agent-timeline]');
+  if (agentTimeline) {
+    const steps = Array.from(agentTimeline.querySelectorAll('[data-agent-step]'));
+    const markers = steps.map(step => step.querySelector('.a-agent-step-number'));
+    const fill = agentTimeline.querySelector('[data-agent-progress]');
+    let offsets = [];
+    let distance = 1;
+    let visible = true;
+    let frame = 0;
+    const updateProgress = () => {
+      frame = 0;
+      const top = agentTimeline.getBoundingClientRect().top;
+      const readingLine = window.innerHeight * 0.65;
+      const progress = Math.max(0, Math.min(1, (readingLine - top - offsets[0]) / distance));
+      fill.style.transform = `scaleY(${progress})`;
+      steps.forEach((step, index) => step.classList.toggle('is-reached', readingLine >= top + offsets[index]));
+    };
+    const queueProgress = () => {
+      if (visible && !frame) frame = requestAnimationFrame(updateProgress);
+    };
+    const measureTimeline = () => {
+      const top = agentTimeline.getBoundingClientRect().top;
+      offsets = markers.map(marker => {
+        const box = marker.getBoundingClientRect();
+        return box.top + box.height / 2 - top;
+      });
+      distance = Math.max(1, offsets[offsets.length - 1] - offsets[0]);
+      agentTimeline.style.setProperty('--a-track-start', `${offsets[0]}px`);
+      agentTimeline.style.setProperty('--a-track-height', `${distance}px`);
+      queueProgress();
+    };
+    measureTimeline();
+    if ('ResizeObserver' in window) new ResizeObserver(measureTimeline).observe(agentTimeline);
+    if ('IntersectionObserver' in window) {
+      const watchTimeline = new IntersectionObserver(entries => {
+        visible = entries[0].isIntersecting;
+        queueProgress();
+      }, { rootMargin: '100px 0px' });
+      watchTimeline.observe(agentTimeline);
+    }
+    window.addEventListener('scroll', queueProgress, { passive: true });
+    window.addEventListener('resize', measureTimeline);
+    document.fonts.ready.then(measureTimeline);
+  }
+
   // A small guided transcript of commands run against the local demo account.
   // The page never executes shell commands or sends notebook data to AI tools.
   document.querySelectorAll('[data-cli-demo]').forEach(demo => {
