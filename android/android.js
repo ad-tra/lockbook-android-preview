@@ -758,19 +758,19 @@
     });
   }
 
-  // Keep local navigation and lockbook.net in this tab; external destinations open separately.
+  // Keep the landing page open. Only navbar navigation uses the current tab.
   document.querySelectorAll('a[href]').forEach(link => {
+    if (link.closest('.a-nav')) {
+      link.removeAttribute('target');
+      return;
+    }
     const url = new URL(link.getAttribute('href'), document.baseURI);
     if (!['http:', 'https:'].includes(url.protocol)) return;
     const internal = url.origin === window.location.origin ||
       ['lockbook.net', 'www.lockbook.net'].includes(url.hostname);
-    if (internal) {
-      link.removeAttribute('target');
-      link.removeAttribute('rel');
-    } else {
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-    }
+    link.target = '_blank';
+    link.relList.add('noopener', 'noreferrer');
+    if (!internal) link.relList.add('nofollow');
   });
 
   document.querySelectorAll('button[data-palette]').forEach(button => {

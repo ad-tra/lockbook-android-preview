@@ -2321,7 +2321,7 @@
   --a-bob-delay: -2.5s
 }
 
-.a-agent-float a {
+.a-agent-bubble {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2409,11 +2409,10 @@
   }
 }
 
-.a-agent-float a:hover img {
+.a-agent-bubble:hover img {
   scale: 1.06
 }
 
-.a-agent-float a:focus-visible,
 .a-command-tabs button:focus-visible,
 .a-terminal-panel:focus-visible {
   outline: 3px solid var(--a-primary);
@@ -2758,7 +2757,7 @@
     max-height: 26px
   }
 
-  .a-agent-float a {
+  .a-agent-bubble {
     font-size: 10px;
     line-height: 16px;
     gap: 4px
@@ -2877,7 +2876,7 @@
     opacity: 1
   }
 
-  .a-agent-float a:hover img {
+  .a-agent-bubble:hover img {
     scale: 1
   }
 
