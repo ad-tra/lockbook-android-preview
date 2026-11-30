@@ -303,7 +303,7 @@
 @media(prefers-color-scheme:dark){.a-agent-float-art::before{background:color-mix(in srgb,var(--a-container) 45%,white)}}
 .a-agent-mark{display:grid;place-items:center;animation:a-tool-bob var(--a-bob-duration,5.5s) ease-in-out var(--a-bob-delay,0s) infinite;animation-play-state:paused}
 .is-tools-visible .a-agent-mark{animation-play-state:running}
-.a-agent-float-art img{display:block;object-fit:contain;max-width:40px;max-height:36px;transform:perspective(400px) translate3d(var(--a-look-x,0px),var(--a-look-y,0px),0) rotateX(var(--a-look-rx,0deg)) rotateY(var(--a-look-ry,0deg));transition:transform 450ms cubic-bezier(.2,0,0,1),scale var(--a-motion-fast-spatial-time) var(--a-motion-fast-spatial)}
+.a-agent-float-art img{display:block;object-fit:contain;max-width:40px;max-height:36px;transform:perspective(400px) translate3d(var(--a-look-x,0px),var(--a-look-y,0px),0) rotateX(var(--a-look-rx,0deg)) rotateY(var(--a-look-ry,0deg));transition:transform 160ms cubic-bezier(.2,0,0,1),scale var(--a-motion-fast-spatial-time) var(--a-motion-fast-spatial)}
 @keyframes a-tool-bob{0%,100%{transform:translateY(2px)}50%{transform:translateY(-2px)}}
 .a-agent-float a:hover img{scale:1.06}
 .a-agent-float a:focus-visible,.a-command-tabs button:focus-visible,.a-terminal-panel:focus-visible{outline:3px solid var(--a-primary);outline-offset:5px}

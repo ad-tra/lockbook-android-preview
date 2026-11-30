@@ -226,10 +226,10 @@
         const box = mark.closest('.a-agent-float-art').getBoundingClientRect();
         const x = Math.max(-1, Math.min(1, (pointer.x - box.left - box.width / 2) / 260));
         const y = Math.max(-1, Math.min(1, (pointer.y - box.top - box.height / 2) / 200));
-        mark.style.setProperty('--a-look-x', `${(x * 3).toFixed(2)}px`);
-        mark.style.setProperty('--a-look-y', `${(y * 3).toFixed(2)}px`);
-        mark.style.setProperty('--a-look-rx', `${(-y * 4).toFixed(2)}deg`);
-        mark.style.setProperty('--a-look-ry', `${(x * 4).toFixed(2)}deg`);
+        mark.style.setProperty('--a-look-x', `${(x * 8).toFixed(2)}px`);
+        mark.style.setProperty('--a-look-y', `${(y * 8).toFixed(2)}px`);
+        mark.style.setProperty('--a-look-rx', `${(-y * 10).toFixed(2)}deg`);
+        mark.style.setProperty('--a-look-ry', `${(x * 10).toFixed(2)}deg`);
       });
     };
     agentIntro.addEventListener('pointermove', event => {
