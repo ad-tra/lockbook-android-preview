@@ -391,5 +391,8 @@
   .a-writing .a-section-head{grid-column:1;grid-row:1;display:block;margin-bottom:0}
   .a-editor-tour{display:contents}
   .a-tour-options{grid-column:1;grid-row:2;align-self:start}
-  .a-note-preview{grid-column:2;grid-row:1 / span 2;width:65%;justify-self:center}
+  .a-note-preview{grid-column:2;grid-row:1 / span 2;align-self:stretch;justify-self:center;height:100%;width:auto;max-width:100%;aspect-ratio:4 / 5;contain:size}
+  .a-note-preview .a-example,.a-note-preview .a-editor-capture{height:100%}
+  .a-note-preview .a-editor-capture{aspect-ratio:auto}
+  .a-note-preview .a-editor-capture video{width:100%;height:100%;aspect-ratio:auto;object-fit:contain}
 }
